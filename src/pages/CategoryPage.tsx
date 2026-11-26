@@ -4,6 +4,7 @@ import { useSeo } from '@/lib/seo';
 import type { CategorySlug } from '@/types/article';
 import ArticleCard from '@/components/ArticleCard';
 import AdSlot from '@/components/AdSlot';
+import { CATEGORY_GUIDES } from '@/data/categoryGuides';
 
 export default function CategoryPage() {
   const { slug } = useParams();
@@ -27,6 +28,7 @@ export default function CategoryPage() {
   }
 
   const [first, ...rest] = articles;
+  const guide = CATEGORY_GUIDES[cat.slug];
 
   return (
     <main className="mx-auto max-w-7xl px-4 pt-10">
@@ -55,6 +57,26 @@ export default function CategoryPage() {
             </aside>
           </div>
         </>
+      )}
+      {guide && (
+        <section aria-labelledby="category-guide-title" className="mt-12 border-t border-neutral-200 py-10">
+          <h2 id="category-guide-title" className="max-w-3xl font-serif text-2xl font-bold text-neutral-950">{guide.title}</h2>
+          <p className="mt-4 max-w-3xl font-body text-base leading-relaxed text-neutral-700">{guide.intro}</p>
+          <ol className="mt-8 grid gap-8 md:grid-cols-2">
+            {guide.steps.map((step, index) => (
+              <li key={step.title}>
+                <h3 className="font-sans text-lg font-bold text-neutral-950">{index + 1}. {step.title}</h3>
+                <p className="mt-2 font-body text-base leading-relaxed text-neutral-700">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 max-w-3xl font-body text-base leading-relaxed text-neutral-700">{guide.closing}</p>
+          <nav aria-label="Approfondimenti della sezione" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 font-sans text-sm font-bold text-red-700">
+            <Link to="/checklist" className="underline underline-offset-4">Checklist di cantiere</Link>
+            <Link to="/domande" className="underline underline-offset-4">Domande e risposte</Link>
+            <Link to="/archivio" className="underline underline-offset-4">Tutti gli articoli</Link>
+          </nav>
+        </section>
       )}
     </main>
   );
