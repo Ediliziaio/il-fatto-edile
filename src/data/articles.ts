@@ -8,7 +8,11 @@ import { batch2 } from './articles-batch2';
 import { batch3 } from './articles-batch3';
 import { batch4 } from './articles-batch4';
 
-export const ARTICLES: Article[] = [...condono2027, ...editorial20261117, ...editorialNative, ...batch1, ...batch2, ...batch3, ...batch4].sort(
+// Doppioni ritirati: stesso tema già trattato meglio altrove nella rete.
+// L'indirizzo risponde 301 verso la pagina tenuta (vercel.json).
+const RITIRATI = new Set(['news-direttiva-case-green-ue', 'news-prezzi-materiali-costruzione']);
+
+export const ARTICLES: Article[] = [...condono2027, ...editorial20261117, ...editorialNative, ...batch1, ...batch2, ...batch3, ...batch4].filter((a) => !RITIRATI.has(a.slug)).sort(
   (a, b) => b.publishedAt.localeCompare(a.publishedAt),
 );
 

@@ -93,6 +93,16 @@
       "source": "/tag/:path*",
       "destination": "/archivio",
       "permanent": true
+    },
+    {
+      "source": "/articolo/news-direttiva-case-green-ue",
+      "destination": "https://www.mediaedile.it/sostenibilita/direttiva-case-green-italia",
+      "permanent": true
+    },
+    {
+      "source": "/articolo/news-prezzi-materiali-costruzione",
+      "destination": "https://www.mediaedile.it/mercato/caro-materiali-costruzione-2026",
+      "permanent": true
     }
   ],
   "headers": [
