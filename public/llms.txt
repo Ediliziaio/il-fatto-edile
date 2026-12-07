@@ -1,9 +1,10 @@
 # Il Fatto Edile
 
-> Il Fatto Edile è il sito della **pratica professionale in cantiere**: checklist
-> operative, adempimenti da rispettare, controlli da fare e errori da evitare.
-> Non classifiche di prodotti, non listini prezzi, non cronaca di settore: il
-> "come si fa", passo per passo, per chi lavora nelle costruzioni.
+> Il Fatto Edile è la testata di **cantiere e sicurezza**: ponteggi e opere
+> provvisionali, obblighi del D.Lgs. 81/2008, organizzazione del cantiere, BIM e
+> materiali in opera. Scrive per imprese edili, direttori dei lavori,
+> coordinatori della sicurezza e tecnici, con guide e checklist da usare in
+> cantiere. Non classifiche di prodotti, non listini prezzi, non cronaca di settore.
 
 Lingua: italiano (it-IT). Editore: Domus Group S.r.l., P.IVA 13132010961, Milano.
 Firma: Redazione Il Fatto Edile (i contenuti sono pubblicati a nome della testata).

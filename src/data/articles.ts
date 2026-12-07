@@ -58,12 +58,12 @@ export { CATEGORIES };
 export const SITE = {
   name: 'Il Fatto Edile',
   domain: 'https://www.ilfattoedile.it',
-  tagline: 'La pratica di cantiere, passo per passo',
+  tagline: 'Cantiere e sicurezza, passo per passo',
   description:
-    'Il Fatto Edile è il sito della pratica professionale in cantiere: checklist operative, adempimenti, controlli e errori da evitare, spiegati passo per passo per chi lavora nelle costruzioni.',
+    'Il Fatto Edile è la testata del cantiere e della sicurezza: ponteggi, obblighi del D.Lgs. 81/2008, organizzazione del cantiere, BIM e materiali in opera, spiegati con guide e checklist per imprese edili, tecnici e coordinatori della sicurezza.',
   /** meta description home ottimizzata (<160 caratteri) per evitare il troncamento in SERP */
   metaDescription:
-    'Checklist operative, adempimenti, controlli e errori da evitare in cantiere: la pratica professionale delle costruzioni spiegata passo per passo.',
+    'Ponteggi, sicurezza secondo il D.Lgs. 81/2008, organizzazione del cantiere, BIM e materiali in opera: guide e checklist pratiche per imprese edili e tecnici.',
   /** form del CRM Edilizia in Cloud che riceve le iscrizioni alla newsletter */
   crmFormId: '602f4126-99bd-49c5-b978-4144eb327533',
 };

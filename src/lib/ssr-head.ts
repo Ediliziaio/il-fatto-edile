@@ -77,7 +77,7 @@ const LEGAL_META: Record<string, { title: string; description: string }> = {
   },
   '/chi-siamo': {
     title: 'Chi siamo',
-    description: 'Il Fatto Edile e la pratica di cantiere: la linea editoriale, il metodo di verifica dei contenuti, la redazione e l\u2019editore.',
+    description: 'Il Fatto Edile si occupa di cantiere e sicurezza: la linea editoriale, il metodo di verifica dei contenuti, la redazione e l\u2019editore.',
   },
   '/contatti': {
     title: 'Contatti e pubblicità',
@@ -90,7 +90,7 @@ export function headFor(url: string): string {
 
   if (path === '/') {
     return renderHead({
-      title: `${SITE.name} — Checklist e pratica di cantiere`,
+      title: `${SITE.name} — Cantiere e sicurezza`,
       description: SITE.metaDescription,
       canonical: SITE.domain + '/',
       image: `${SITE.domain}/images/og-default.png`,
@@ -194,7 +194,7 @@ export function headFor(url: string): string {
   }
 
   return renderHead({
-    title: `${SITE.name} — Checklist e pratica di cantiere`,
+    title: `${SITE.name} — Cantiere e sicurezza`,
     description: SITE.description,
     canonical: SITE.domain + path,
   });

@@ -17,7 +17,7 @@ function SectionTitle({ title, to }: { title: string; to: string }) {
 
 export default function Home() {
   useSeo({
-    title: `${SITE.name} — Checklist e pratica di cantiere`,
+    title: `${SITE.name} — Cantiere e sicurezza`,
     description: SITE.metaDescription,
     canonical: SITE.domain + "/",
     jsonLd: {
@@ -47,7 +47,7 @@ export default function Home() {
     <main>
       {/* titolo editoriale della testata: unico h1 della home */}
       <h1 className="mx-auto max-w-7xl px-4 pt-8 font-serif text-3xl font-black tracking-tight text-neutral-950 md:text-4xl">
-        Il Fatto Edile: checklist e pratica di cantiere
+        Il Fatto Edile: cantiere e sicurezza
       </h1>
 
       {/* apertura */}

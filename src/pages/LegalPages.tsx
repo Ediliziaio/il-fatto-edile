@@ -238,17 +238,17 @@ export function ChiSiamoPage() {
   useSeo({
     title: `Chi siamo | ${SITE.name}`,
     description:
-      'Il Fatto Edile e la pratica di cantiere: la linea editoriale, il metodo di verifica dei contenuti, la redazione e l’editore.',
+      'Il Fatto Edile si occupa di cantiere e sicurezza: la linea editoriale, il metodo di verifica dei contenuti, la redazione e l’editore.',
     canonical: `${SITE.domain}/chi-siamo`,
   });
 
   return (
     <LegalLayout title="Chi siamo" updated="21 luglio 2026">
       <P>
-        <strong>{SITE.name}</strong> si occupa di una cosa sola: la <strong>pratica professionale in cantiere</strong>.
-        Checklist operative, adempimenti da rispettare, controlli da fare prima e durante i lavori, errori che costano
-        tempo e denaro. Non graduatorie di prodotti, non listini, non cronaca di settore: il «come si fa», passo per
-        passo, per chi in cantiere ci lavora.
+        <strong>{SITE.name}</strong> si occupa di <strong>cantiere e sicurezza</strong>: ponteggi e opere
+        provvisionali, obblighi del D.Lgs. 81/2008, organizzazione del cantiere, BIM e materiali in opera. Scriviamo
+        per imprese edili, direttori dei lavori, coordinatori della sicurezza e tecnici: cosa fare, in che ordine e
+        cosa controllare prima e durante i lavori. Non graduatorie di prodotti, non listini, non cronaca di settore.
       </P>
 
       <H2>La missione editoriale</H2>
@@ -284,8 +284,8 @@ export function ChiSiamoPage() {
         diretto e all’archivio completo degli articoli. Per la redazione centrale: redazione@ilfattoedile.it.
       </P>
       <P>
-        Le firme corrispondono a desk tematici (Normativa e Fisco, Mercato ed Economia, Innovazione e Digitale,
-        Progetti e Cantieri, Energia e Sostenibilità, Materiali e Prodotti): ogni contenuto è pubblicato a nome della
+        Le firme corrispondono a desk tematici (Sicurezza e D.Lgs. 81/2008, Ponteggi e opere provvisionali,
+        Organizzazione del cantiere, BIM e digitale, Materiali in opera): ogni contenuto è pubblicato a nome della
         redazione, che ne risponde nel suo insieme. Per segnalazioni e rettifiche: redazione@ilfattoedile.it.
       </P>
     </LegalLayout>
