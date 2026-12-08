@@ -6,6 +6,7 @@ import { articleJsonLd, coverUrl, formatDate, useSeo } from '@/lib/seo';
 import type { Block } from '@/types/article';
 import AdSlot from '@/components/AdSlot';
 import ArticleCard from '@/components/ArticleCard';
+import GooglePreferiti from '@/components/GooglePreferiti';
 import { Clock, Share2, ChevronRight, User, ListChecks, ArrowRight } from 'lucide-react';
 
 function ReadAlso({ slug }: { slug: string }) {
@@ -145,6 +146,8 @@ export default function ArticlePage() {
               </button>
             </div>
           </header>
+
+          <GooglePreferiti />
 
           <figure className="mt-6">
             <picture>

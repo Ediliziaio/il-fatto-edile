@@ -73,3 +73,13 @@
     @apply bg-background text-foreground;
   }
 }
+/* Pulsante «Aggiungi ai preferiti su Google» (pagine articolo) */
+.gpref{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:12px;
+  background:#fff;color:#1f2937;font-weight:500;font-size:15px;line-height:1.2;text-decoration:none;
+  border:2px solid transparent;max-width:100%;
+  background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#FBBC05,#34A853,#4285F4,#EA4335);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);transition:box-shadow .15s}
+.gpref:hover{box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.gpref:focus-visible{outline:2px solid #4285F4;outline-offset:2px}
+.gpref svg{flex:none}
