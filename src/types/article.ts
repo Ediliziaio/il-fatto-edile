@@ -67,6 +67,8 @@ export interface Article {
   coverAlt: string;
   /** Nome della copertina, indipendente dallo slug pubblico dell’articolo. */
   coverSlug?: string;
+  /** Percorso assoluto dell’Open Graph 1200×630 (WebP), se diverso dalla copertina. */
+  ogImage?: string;
   keywords: string[];
   /** 4-6 punti chiave in apertura: box "In breve" per featured snippet e AI overview (AEO/GEO) */
   keyPoints: string[];

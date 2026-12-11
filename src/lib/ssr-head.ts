@@ -1,5 +1,5 @@
 import { ARTICLES, CATEGORIES, SITE, getArticle } from '@/data/articles';
-import { articleJsonLd, coverUrl } from '@/lib/seo';
+import { articleJsonLd, articleShareImage } from '@/lib/seo';
 import { checklistJsonLd, totalChecklistPoints } from '@/lib/checklist';
 import { questionsJsonLd, totalQuestions } from '@/lib/questions';
 import type { ArticleFormat } from '@/types/article';
@@ -32,7 +32,7 @@ function renderHead({ title, description, canonical, type = 'website', image = `
   if (image) {
     tags.push(`<meta property="og:image" content="${esc(image)}" />`);
     tags.push(`<meta property="og:image:alt" content="${esc(title)}" />`);
-    if (image.endsWith('/images/og-default.png')) {
+    if (image.endsWith('/images/og-default.png') || image.includes('/images/og/')) {
       tags.push('<meta property="og:image:width" content="1200" />');
       tags.push('<meta property="og:image:height" content="630" />');
     }
@@ -119,7 +119,7 @@ export function headFor(url: string): string {
         description: a.seoDescription ?? a.excerpt,
         canonical: `${SITE.domain}/articolo/${a.slug}`,
         type: 'article',
-        image: coverUrl(a.coverSlug ?? a.slug),
+        image: articleShareImage(a),
         jsonLd: articleJsonLd(a),
       });
     }

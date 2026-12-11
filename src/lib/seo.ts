@@ -49,7 +49,7 @@ export function useSeo({ title, description, canonical, type = 'website', image 
     if (image) {
       setMeta('property', 'og:image', image);
       setMeta('property', 'og:image:alt', title);
-      if (image.endsWith('/images/og-default.png')) {
+      if (image.endsWith('/images/og-default.png') || image.includes('/images/og/')) {
         setMeta('property', 'og:image:width', '1200');
         setMeta('property', 'og:image:height', '630');
       } else {
@@ -74,6 +74,12 @@ export function useSeo({ title, description, canonical, type = 'website', image 
 
 export const coverUrl = (slug: string) => `${SITE.domain}/images/covers/${slug}.jpg`;
 
+/** Immagine usata da Open Graph e Twitter: la 1200×630 dell’articolo, altrimenti la copertina. */
+export function articleShareImage(a: Article) {
+  if (!a.ogImage) return coverUrl(a.coverSlug ?? a.slug);
+  return a.ogImage.startsWith('http') ? a.ogImage : `${SITE.domain}${a.ogImage}`;
+}
+
 /**
  * Firma unica di testata: l'autore è la redazione, non una persona.
  * Google accetta (e preferisce) author = Organization quando non ci sono
@@ -93,7 +99,9 @@ export function articleJsonLd(a: Article) {
     ...(a.sponsor ? { sponsor: { "@type": "Organization", name: a.sponsor } } : {}),
     headline: a.title,
     description: a.seoDescription ?? a.excerpt,
-    image: [coverUrl(a.coverSlug ?? a.slug)],
+    image: a.ogImage
+      ? [articleShareImage(a), coverUrl(a.coverSlug ?? a.slug)]
+      : [coverUrl(a.coverSlug ?? a.slug)],
     keywords: a.keywords.join(', '),
     articleSection: categoryLabel(a.category),
     inLanguage: 'it-IT',

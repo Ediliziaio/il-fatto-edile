@@ -2,7 +2,7 @@ import { renderInline } from '@/lib/inline';
 import { Link, useParams } from 'react-router';
 import { Fragment } from 'react';
 import { ARTICLES, SITE, categoryLabel, getArticle, relatedArticles } from '@/data/articles';
-import { articleJsonLd, coverUrl, formatDate, useSeo } from '@/lib/seo';
+import { articleJsonLd, articleShareImage, formatDate, useSeo } from '@/lib/seo';
 import type { Block } from '@/types/article';
 import AdSlot from '@/components/AdSlot';
 import ArticleCard from '@/components/ArticleCard';
@@ -85,7 +85,7 @@ export default function ArticlePage() {
     description: article ? article.seoDescription ?? article.excerpt : 'L\u2019articolo richiesto non è disponibile.',
     canonical: article ? `${SITE.domain}/articolo/${article.slug}` : SITE.domain,
     type: 'article',
-    image: article ? coverUrl(article.coverSlug ?? article.slug) : undefined,
+    image: article ? articleShareImage(article) : undefined,
     jsonLd,
   });
 
