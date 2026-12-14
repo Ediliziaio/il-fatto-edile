@@ -1,3 +1,4 @@
+import { editorialAttraversamenti20261214 } from "./editorial20261214-attraversamenti";
 import { editorialCampione20261213 } from "./editorial20261213-campione";
 import { editorialPonteggio20261212 } from "./editorial20261212-ponteggio";
 import { editorialConsegne20261212 } from "./editorial20261212-consegne";
@@ -17,7 +18,7 @@ import { batch4 } from './articles-batch4';
 // L'indirizzo risponde 301 verso la pagina tenuta (vercel.json).
 const RITIRATI = new Set(['news-direttiva-case-green-ue', 'news-prezzi-materiali-costruzione']);
 
-export const ARTICLES: Article[] = [...editorialCampione20261213, ...editorialPonteggio20261212, ...editorialConsegne20261212, ...editorialPonte20261211, ...editorial20261211, ...condono2027, ...editorial20261117, ...editorialNative, ...batch1, ...batch2, ...batch3, ...batch4].filter((a) => !RITIRATI.has(a.slug)).sort(
+export const ARTICLES: Article[] = [...editorialAttraversamenti20261214, ...editorialCampione20261213, ...editorialPonteggio20261212, ...editorialConsegne20261212, ...editorialPonte20261211, ...editorial20261211, ...condono2027, ...editorial20261117, ...editorialNative, ...batch1, ...batch2, ...batch3, ...batch4].filter((a) => !RITIRATI.has(a.slug)).sort(
   (a, b) => b.publishedAt.localeCompare(a.publishedAt),
 );
 
