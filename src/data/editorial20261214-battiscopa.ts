@@ -73,7 +73,7 @@ export const editorialBattiscopa20261214: Article[] = [{
     },
     {
       "type": "p",
-      "text": "Procurati il particolare valido per quello specifico pacchetto di pavimento. Identifica supporto, strato resiliente, massetto o sistema a secco, pavimentazione, finitura verticale e raccordo. Chiedi che siano indicati la sequenza di posa e il modo in cui si termina la separazione. Il [manuale tecnico Mapei per le soluzioni insonorizzanti](https://cdnmedia.mapei.com/docs/librariesprovider2/lines-technical-documentation/manuale-tecnico-insonorizzanti-it09-2025.pdf?sfvrsn=def333ff_21) mostra sistemi sotto massetto e sistemi sotto pavimento. Non sono equivalenti per il solo fatto che entrambi mirano a limitare il rumore da calpestio. Se la tavola cita un tipo di soluzione e il cantiere ne ha adottato un altro, non trasferire automaticamente né la sequenza né il dettaglio di finitura."
+      "text": "Procurati il particolare valido per quello specifico pacchetto di pavimento. Identifica supporto, strato resiliente, massetto o sistema a secco, pavimentazione, finitura verticale e raccordo. Chiedi che siano indicati la sequenza di posa e il modo in cui si termina la separazione. Il [manuale tecnico Mapei per le soluzioni insonorizzanti](https://cdnmedia.mapei.com/docs/librariesprovider2/lines-technical-documentation/manuale-tecnico-insonorizzanti-it-ottobre-26.pdf) mostra sistemi sotto massetto e sistemi sotto pavimento. Non sono equivalenti per il solo fatto che entrambi mirano a limitare il rumore da calpestio. Se la tavola cita un tipo di soluzione e il cantiere ne ha adottato un altro, non trasferire automaticamente né la sequenza né il dettaglio di finitura."
     },
     {
       "type": "p",
