@@ -1,3 +1,4 @@
+import { editorialOsb20261216 } from "./editorial20261216-osb";
 import { editorialMassetto20261216 } from "./editorial20261216-massetto";
 import { editorialCollettore20261215 } from "./editorial20261215-collettore";
 import { editorialScarico20261215 } from "./editorial20261215-scarico";
@@ -22,7 +23,7 @@ import { batch4 } from './articles-batch4';
 // L'indirizzo risponde 301 verso la pagina tenuta (vercel.json).
 const RITIRATI = new Set(['news-direttiva-case-green-ue', 'news-prezzi-materiali-costruzione']);
 
-export const ARTICLES: Article[] = [...editorialMassetto20261216, ...editorialCollettore20261215, ...editorialScarico20261215, ...editorialBattiscopa20261214, ...editorialAttraversamenti20261214, ...editorialCampione20261213, ...editorialPonteggio20261212, ...editorialConsegne20261212, ...editorialPonte20261211, ...editorial20261211, ...condono2027, ...editorial20261117, ...editorialNative, ...batch1, ...batch2, ...batch3, ...batch4].filter((a) => !RITIRATI.has(a.slug)).sort(
+export const ARTICLES: Article[] = [...editorialOsb20261216, ...editorialMassetto20261216, ...editorialCollettore20261215, ...editorialScarico20261215, ...editorialBattiscopa20261214, ...editorialAttraversamenti20261214, ...editorialCampione20261213, ...editorialPonteggio20261212, ...editorialConsegne20261212, ...editorialPonte20261211, ...editorial20261211, ...condono2027, ...editorial20261117, ...editorialNative, ...batch1, ...batch2, ...batch3, ...batch4].filter((a) => !RITIRATI.has(a.slug)).sort(
   (a, b) => b.publishedAt.localeCompare(a.publishedAt),
 );
 
