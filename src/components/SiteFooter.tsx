@@ -105,6 +105,7 @@ export default function SiteFooter() {
             <li><Link className="font-sans text-sm hover:text-white" to="/domande">Domande e risposte</Link></li>
             <li><Link className="font-sans text-sm hover:text-white" to="/archivio">Archivio articoli</Link></li>
             <li><Link className="font-sans text-sm hover:text-white" to="/chi-siamo">Chi siamo</Link></li>
+            <li><Link className="font-sans text-sm hover:text-white" to="/diventa-autore">Diventa autore</Link></li>
             <li><Link className="font-sans text-sm hover:text-white" to="/contatti">Contatti e pubblicità</Link></li>
             <li><Link className="font-sans text-sm hover:text-white" to="/privacy">Privacy Policy</Link></li>
             <li><Link className="font-sans text-sm hover:text-white" to="/cookie-policy">Cookie Policy</Link></li>

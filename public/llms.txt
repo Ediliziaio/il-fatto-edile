@@ -36,5 +36,6 @@ Firma: Redazione Il Fatto Edile (i contenuti sono pubblicati a nome della testat
 ## Risorse
 - [Chi siamo e come lavoriamo](https://www.ilfattoedile.it/chi-siamo)
 - [Contatti](https://www.ilfattoedile.it/contatti)
+- [Diventa autore](https://www.ilfattoedile.it/diventa-autore)
 - [Feed RSS](https://www.ilfattoedile.it/rss.xml)
 - [Sitemap](https://www.ilfattoedile.it/sitemap.xml)

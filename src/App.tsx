@@ -12,6 +12,7 @@ const FormatPage = lazy(() => import('@/pages/ListingPages').then((m) => ({ defa
 const ArchivePage = lazy(() => import('@/pages/ListingPages').then((m) => ({ default: m.ArchivePage })));
 const PrivacyPage = lazy(() => import('@/pages/LegalPages').then((m) => ({ default: m.PrivacyPage })));
 const CookiePolicyPage = lazy(() => import('@/pages/LegalPages').then((m) => ({ default: m.CookiePolicyPage })));
+const DiventaAutorePage = lazy(() => import('@/pages/DiventaAutorePage'));
 const ChiSiamoPage = lazy(() => import('@/pages/LegalPages').then((m) => ({ default: m.ChiSiamoPage })));
 const ContattiPage = lazy(() => import('@/pages/LegalPages').then((m) => ({ default: m.ContattiPage })));
 const SearchPage = lazy(() => import('@/pages/TagSearchPages').then((m) => ({ default: m.SearchPage })));
@@ -48,6 +49,7 @@ export default function App() {
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/cookie-policy" element={<CookiePolicyPage />} />
             <Route path="/chi-siamo" element={<ChiSiamoPage />} />
+            <Route path="/diventa-autore" element={<DiventaAutorePage />} />
             <Route path="/contatti" element={<ContattiPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

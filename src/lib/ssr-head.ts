@@ -79,6 +79,10 @@ const LEGAL_META: Record<string, { title: string; description: string }> = {
     title: 'Chi siamo',
     description: 'Il Fatto Edile si occupa di cantiere e sicurezza: la linea editoriale, il metodo di verifica dei contenuti, la redazione e l\u2019editore.',
   },
+  '/diventa-autore': {
+    title: 'Diventa autore',
+    description: "Coordinatori, RSPP, direttori di cantiere: scrivi di sicurezza e organizzazione dei lavori su Il Fatto Edile. Come candidarsi come autore.",
+  },
   '/contatti': {
     title: 'Contatti e pubblicità',
     description: 'Contatti de Il Fatto Edile: redazione, segnalazioni, ufficio commerciale e informazioni per le inserzioni pubblicitarie sul sito.',
@@ -249,6 +253,7 @@ export function sitemapEntries(today: string): SitemapEntry[] {
   }
   // pagine istituzionali (E-E-A-T / trust): utili in indice
   entries.push({ loc: abs('/chi-siamo'), lastmod: today, changefreq: 'monthly', priority: '0.4' });
+  entries.push({ loc: abs('/diventa-autore'), lastmod: '2026-12-16', changefreq: 'monthly', priority: '0.5' });
   entries.push({ loc: abs('/contatti'), lastmod: today, changefreq: 'monthly', priority: '0.4' });
   return entries;
 }
