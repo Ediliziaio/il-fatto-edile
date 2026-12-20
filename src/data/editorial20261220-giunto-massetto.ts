@@ -96,7 +96,7 @@ export const editorialGiuntoMassetto20261220: Article[] = [
       },
       {
         "type": "p",
-        "text": "Un esempio concreto è il [manuale Mapei per posatori di ceramica, nella parte sui sistemi di posa per interni](https://cdnmedia.mapei.com/docs/librariesprovider2/lines-technical-documentation/broch_manualeposatoriit09-24.pdf?sfvrsn=3b706b42_27#page=51). Il produttore descrive una soluzione con una membrana specifica per il trattamento di certi giunti di frazionamento esistenti, con nuovi giunti secondo lo schema di posa. È un caso di sistema: non significa che si possa ignorare un giunto strutturale, spostare un taglio perché il formato della piastrella lo rende scomodo o usare la stessa soluzione con qualsiasi membrana. Se la linea attraversa un tratto impermeabilizzato, va verificato anche il dettaglio di continuità a tenuta previsto dal progetto."
+        "text": "Un esempio di verifica riguarda il sistema di posa scelto per quel lavoro. Ai fini della ripresa, il capocantiere deve poter ritrovare il dettaglio applicabile e sapere se è riferito a un giunto strutturale, a un taglio di lavorazione o a un diverso tipo di discontinuità. Due schemi che a prima vista sembrano uguali possono riguardare strati e vincoli diversi. Non trasferire al giunto in esame un'indicazione ricevuta per un altro ambiente o per una membrana diversa. Se la linea attraversa un tratto impermeabilizzato, va verificato anche il dettaglio di continuità a tenuta previsto dal progetto."
       },
       {
         "type": "p",
