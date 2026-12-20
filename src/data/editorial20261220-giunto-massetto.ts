@@ -96,7 +96,7 @@ export const editorialGiuntoMassetto20261220: Article[] = [
       },
       {
         "type": "p",
-        "text": "Un esempio concreto è la [scheda tecnica Schlüter-DITRA, sezione 6.1, pagina 3](https://www.schlueter.it/media/schlueter_db_6_1_ditra_it.pdf#page=3). Per quel sistema distingue il trattamento dei giunti strutturali e richiama specificamente i giunti di frazionamento nei massetti riscaldati; descrive, per i casi indicati, il riporto nel rivestimento e l’interruzione della membrana. Se la membrana svolge anche la funzione di impermeabilizzazione, la scheda tratta separatamente la continuità a tenuta nei punti di raccordo. Non è un dettaglio da copiare a un prodotto diverso e non significa che tutti i tagli visibili in tutti i massetti debbano essere trattati allo stesso modo."
+        "text": "Un esempio concreto è il [manuale Mapei per posatori di ceramica, nella parte sui sistemi di posa per interni](https://cdnmedia.mapei.com/docs/librariesprovider2/lines-technical-documentation/broch_manualeposatoriit09-24.pdf?sfvrsn=3b706b42_27#page=51). Il produttore descrive una soluzione con una membrana specifica per il trattamento di certi giunti di frazionamento esistenti, con nuovi giunti secondo lo schema di posa. È un caso di sistema: non significa che si possa ignorare un giunto strutturale, spostare un taglio perché il formato della piastrella lo rende scomodo o usare la stessa soluzione con qualsiasi membrana. Se la linea attraversa un tratto impermeabilizzato, va verificato anche il dettaglio di continuità a tenuta previsto dal progetto."
       },
       {
         "type": "p",
