@@ -17,7 +17,8 @@ export const editorialAncoraggi20261217: Article[] = [
     "author": "Redazione Il Fatto Edile",
     "authorRole": "Redazione",
     "publishedAt": "2026-12-17",
-    "readingTime": 10,
+    "updatedAt": "2026-12-20",
+    "readingTime": 11,
     "coverTheme": "concrete",
     "coverAlt": "Fori nel calcestruzzo con una cartuccia e uno scovolino sul banco accanto; immagine illustrativa.",
     "ogImage": "/images/og/ancorante-chimico-foro-sporco-umido-verifica.webp",
@@ -86,6 +87,10 @@ export const editorialAncoraggi20261217: Article[] = [
       {
         "type": "h2",
         "text": "Cosa deve contenere la scheda del singolo foro"
+      },
+      {
+        "type": "p",
+        "text": "Nel [registro delle osservazioni per piastra e foro](https://www.ilfattoedile.it/risorse/registro-osservazioni-fori.csv) trovi una riga di esempio. Il codice P2-F03 identifica il terzo foro della seconda piastra. Se ricevi una seconda foto dello stesso punto, chiamala P2-F03-02 e conserva anche la prima. Annota data, domanda aperta e riferimento della risposta. Chi legge il registro potrà ricostruire la sequenza senza cercare le immagini nella chat. Il foglio serve a raccogliere osservazioni e non autorizza la posa."
       },
       {
         "type": "p",
