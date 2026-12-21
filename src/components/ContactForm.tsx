@@ -23,7 +23,7 @@ function collega(form: HTMLFormElement) {
   if (motivi.some(m=>m[0]===richiesta)) motivo.value=richiesta!;
   function aggiorna(){
     const codice=motivo.value;
-    const attivo=!!codice && codice!=="autore";
+    const attivo=codice!=="autore";
     campi.hidden=campi.disabled=!attivo;
     form.querySelectorAll<HTMLElement>("[data-per]").forEach(el=>{
       el.hidden=!el.dataset.per!.split(" ").includes(codice);
@@ -103,7 +103,7 @@ export default function ContactForm(){
         </select>
       </label>
       <a hidden data-per="autore" className="autore" href="/diventa-autore">Vai a Diventa autore →</a>
-      <fieldset hidden disabled>
+      <fieldset disabled>
         <small data-per="articolo" hidden>La redazione valuterà la proposta. La pubblicazione non è garantita. Vuoi promuovere un prodotto? <button type="button">Scegli pubblicità</button></small>
         <label data-per="rettifica" hidden>Titolo o link dell’articolo *<input name="articolo" required maxLength={500}/></label>
         <label>Messaggio *<small data-domanda=""></small><textarea name="messaggio" rows={5} required maxLength={5000}/></label>
