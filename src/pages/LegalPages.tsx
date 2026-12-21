@@ -1,3 +1,4 @@
+import ContactForm from "../components/ContactForm";
 import type { ReactNode } from 'react';
 import { SITE } from '@/data/articles';
 import { useSeo } from '@/lib/seo';
@@ -302,6 +303,7 @@ export function ContattiPage() {
 
   return (
     <LegalLayout title="Contatti e pubblicità" updated="21 luglio 2026">
+          <ContactForm />
       <P>
         Per entrare in contatto con {SITE.name} puoi usare i recapiti qui sotto, scegliendo il canale più adatto alla
         tua richiesta.
