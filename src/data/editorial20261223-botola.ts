@@ -6,7 +6,7 @@ export const editorialBotola20261223: Article[] = [
     "title": "Botola del controsoffitto: lo spazio basta per estrarre il filtro della VMC?",
     "seoTitle": "Botola controsoffitto VMC: luce netta e accesso filtri",
     "seoDescription": "Controllo prima della chiusura del controsoffitto: luce netta della botola, ingombro del filtro VMC, ostacoli e spazio per la manutenzione.",
-    "excerpt": "Testo generato con intelligenza artificiale. Come verificare la luce netta della botola e lo spazio per la manutenzione dei filtri VMC.",
+    "excerpt": "Come verificare la luce netta della botola e lo spazio per la manutenzione dei filtri VMC.",
     "format": "news",
     "category": "progetti",
     "tags": [
@@ -43,10 +43,6 @@ export const editorialBotola20261223: Article[] = [
       }
     ],
     "content": [
-      {
-        "type": "p",
-        "text": "Testo generato con intelligenza artificiale."
-      },
       {
         "type": "p",
         "text": "Prima di chiudere un controsoffitto che ospita una VMC centralizzata, occorre dimostrare che i filtri dell'unità si possano raggiungere e sostituire attraverso la botola prevista. Per il capocantiere non basta sapere che il ricambio è più piccolo del foro: vanno confrontati la luce netta della botola, la posizione dei punti di accesso sulla macchina, lo spazio richiesto per la manutenzione e gli ingombri degli impianti vicini. Se una di queste informazioni manca o il percorso non è confermato, il tratto di controsoffitto interessato deve restare accessibile finché il tecnico competente non valida una soluzione."

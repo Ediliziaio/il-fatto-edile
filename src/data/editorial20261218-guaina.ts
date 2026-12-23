@@ -6,7 +6,7 @@ export const editorialGuaina20261218: Article[] = [
     "title": "Consegna della guaina impermeabilizzante: cosa verificare prima di distribuirla",
     "seoTitle": "Consegna guaina: controllo di codici, lotti e accessori",
     "seoDescription": "Come verificare codice, lotto e accessori della guaina alla consegna e decidere quali fronti possono riceverla. Esempio su due bagni.",
-    "excerpt": "Il testo di questo articolo è stato generato con l’intelligenza artificiale. Come verificare codice, lotto e accessori della guaina alla consegna e decidere quali fronti possono riceverla. Esempio su due bagni.",
+    "excerpt": "Come verificare codice, lotto e accessori della guaina alla consegna e decidere quali fronti possono riceverla. Esempio su due bagni.",
     "format": "news",
     "category": "materiali",
     "tags": [

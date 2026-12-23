@@ -6,7 +6,7 @@ export const editorialBattente20261222: Article[] = [
     "title": "Controtelaio della porta a battente: quali diagonali misurare prima dell’intonaco?",
     "seoTitle": "Controtelaio porta a battente: verifica delle diagonali",
     "seoDescription": "Come verificare diagonali, piombo e piano del controtelaio di una porta a battente: tre vani a confronto e scheda di consegna per il capocantiere.",
-    "excerpt": "Testo generato con intelligenza artificiale. Diagonali, piombo e piano del controtelaio: cosa verificare prima di autorizzare l’intonaco.",
+    "excerpt": "Diagonali, piombo e piano del controtelaio: cosa verificare prima di autorizzare l’intonaco.",
     "format": "news",
     "category": "progetti",
     "tags": [
@@ -43,10 +43,6 @@ export const editorialBattente20261222: Article[] = [
       }
     ],
     "content": [
-      {
-        "type": "p",
-        "text": "Testo generato con intelligenza artificiale."
-      },
       {
         "type": "p",
         "text": "Prima di autorizzare l'intonaco intorno a un controtelaio per porta a battente, il capocantiere deve confrontare le due diagonali dello stesso rettangolo con le larghezze rilevate a diverse altezze, la verticalità dei montanti e la planarità del telaio rispetto al muro finito. Diagonali diverse indicano che occorre indagare sulla geometria, ma diagonali uguali non dimostrano da sole che il vano sia corretto. La decisione riguarda il singolo foro porta: se mancano i riferimenti del modello consegnato oppure emerge una difformità non risolta, il tratto interessato resta accessibile alla correzione."

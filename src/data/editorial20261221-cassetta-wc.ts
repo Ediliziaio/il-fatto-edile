@@ -6,7 +6,7 @@ export const editorialCassettaWc20261221: Article[] = [
     "title": "Cassetta WC a incasso: come verificare l’accesso prima di chiudere la parete",
     "seoTitle": "Cassetta WC a incasso: verifica dell’accesso di ispezione",
     "seoDescription": "Prima di chiudere la parete, controlla il modello della cassetta WC, il piano finito e l’apertura di ispezione per la placca prevista.",
-    "excerpt": "Testo generato con intelligenza artificiale. Prima di chiudere la parete, controlla il modello della cassetta WC, il piano finito e l’apertura di ispezione per la placca prevista.",
+    "excerpt": "Prima di chiudere la parete, controlla il modello della cassetta WC, il piano finito e l’apertura di ispezione per la placca prevista.",
     "format": "news",
     "category": "progetti",
     "tags": [
@@ -42,10 +42,6 @@ export const editorialCassettaWc20261221: Article[] = [
       }
     ],
     "content": [
-      {
-        "type": "p",
-        "text": "Testo generato con intelligenza artificiale."
-      },
       {
         "type": "p",
         "text": "Prima di chiudere la parete davanti a una cassetta WC a incasso, identifica il modello montato e verifica che la placca prevista, la sua dima e l’apertura di ispezione funzionino insieme fino al piano della parete finita. L’obiettivo non è solo far stare il comando: dopo il rivestimento, l’installatore deve poter raggiungere ciò che il produttore prevede di manutenere da quell’apertura. Se spessore, accessori o ingombri non sono risolti, sospendi la chiusura del solo tratto interessato."

@@ -6,7 +6,7 @@ export const editorialApertura20261219: Article[] = [
     "title": "Verso di apertura delle porte interne: come verificarlo prima dell’ordine",
     "seoTitle": "Verso di apertura porte interne: verifica prima dell’ordine",
     "seoDescription": "Confronta vano, punto di vista e movimento dell’anta tra tavola di cantiere e conferma del fornitore. Esempio su tre porte interne.",
-    "excerpt": "Il testo di questo articolo è stato generato con intelligenza artificiale. Come verificare vano, punto di vista e movimento dell’anta prima di rilasciare l’ordine.",
+    "excerpt": "Come verificare vano, punto di vista e movimento dell’anta prima di rilasciare l’ordine.",
     "format": "news",
     "category": "progetti",
     "tags": [
@@ -47,10 +47,6 @@ export const editorialApertura20261219: Article[] = [
       }
     ],
     "content": [
-      {
-        "type": "p",
-        "text": "Il testo di questo articolo è stato generato con intelligenza artificiale."
-      },
       {
         "type": "h2",
         "text": "Il controllo riguarda il vano, non la parola «destra»"
