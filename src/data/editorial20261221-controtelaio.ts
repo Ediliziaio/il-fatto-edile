@@ -6,7 +6,7 @@ export const editorialControtelaio20261221: Article[] = [
     "title": "Porta scorrevole a scomparsa: quale quota controllare prima di chiudere il controtelaio",
     "seoTitle": "Porta scorrevole: quota del pavimento finito e controtelaio",
     "seoDescription": "Per il capocantiere: come confrontare quota del pavimento finito, controtelaio e tavola del fornitore prima di autorizzare la chiusura del vano.",
-    "excerpt": "Testo generato con intelligenza artificiale. Per il capocantiere: come confrontare quota del pavimento finito, controtelaio e tavola del fornitore prima di autorizzare la chiusura del vano.",
+    "excerpt": "Per il capocantiere: come confrontare quota del pavimento finito, controtelaio e tavola del fornitore prima di autorizzare la chiusura del vano.",
     "format": "news",
     "category": "progetti",
     "tags": [
@@ -43,10 +43,6 @@ export const editorialControtelaio20261221: Article[] = [
       }
     ],
     "content": [
-      {
-        "type": "p",
-        "text": "Testo generato con intelligenza artificiale."
-      },
       {
         "type": "p",
         "text": "Prima di chiudere una parete che contiene una porta scorrevole a scomparsa, confronta il riferimento di posa del controtelaio con la quota del **pavimento finito**, non con il sottofondo che vedi. Usa la tavola del modello effettivamente consegnato, verifica la quota sui due lati della porta e registra quale revisione hai usato. Se il pavimento è cambiato e nessuno ha verificato il nuovo raccordo, tieni aperto il vano interessato. L’anta che non si vede ancora non è un motivo per anticipare la chiusura: è il motivo per misurare adesso."

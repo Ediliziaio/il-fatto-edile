@@ -6,7 +6,7 @@ export const editorialCopriferro20261223: Article[] = [
     "title": "Prima del getto: come documentare la verifica dei distanziatori del copriferro",
     "seoTitle": "Distanziatori copriferro: verifica documentale prima del getto",
     "seoDescription": "Per il capocantiere: come collegare distanziatori, elementi, elaborati e riscontri prima del getto, senza sostituire la verifica tecnica.",
-    "excerpt": "Testo generato con intelligenza artificiale. Identificare referenza, faccia, revisione e riscontri: cosa documentare prima del getto.",
+    "excerpt": "Identificare referenza, faccia, revisione e riscontri: cosa documentare prima del getto.",
     "format": "news",
     "category": "sicurezza",
     "tags": [
@@ -43,10 +43,6 @@ export const editorialCopriferro20261223: Article[] = [
       }
     ],
     "content": [
-      {
-        "type": "p",
-        "text": "Testo generato con intelligenza artificiale."
-      },
       {
         "type": "p",
         "text": "Prima del getto non è sufficiente sapere che i distanziatori del copriferro sono stati consegnati e collocati. Occorre conservare un riscontro collegato all'elemento strutturale, alla faccia interessata e alla revisione valida dell'elaborato, e distinguerlo dalla verifica di conformità al progetto svolta dal tecnico incaricato. Il capocantiere raccoglie le informazioni, segnala ciò che manca e mantiene sospesa la fase che dipende da una decisione non ancora acquisita. Non può usare la fotografia di un accessorio, una scheda commerciale o un semplice visto di presenza per dichiarare idonea l'armatura. Questa guida riguarda la documentazione della verifica, non il dimensionamento del copriferro o il montaggio dei distanziatori."

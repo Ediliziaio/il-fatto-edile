@@ -6,7 +6,7 @@ export const editorialGiuntoMassetto20261220: Article[] = [
     "title": "Piastrelle sopra un giunto del massetto: cosa controllare prima di incollare",
     "seoTitle": "Giunto del massetto: controlli prima di posare le piastrelle",
     "seoDescription": "Cosa verificare prima di posare piastrelle su un massetto con giunti: posizione, tipo di discontinuità, disegno aggiornato e autorizzazione alla ripresa.",
-    "excerpt": "Testo generato con intelligenza artificiale. Un taglio nel massetto e una fuga del pavimento non sono la stessa cosa. Come identificare il giunto, delimitare lo stop e consegnare alla squadra un dettaglio verificato.",
+    "excerpt": "Un taglio nel massetto e una fuga del pavimento non sono la stessa cosa. Come identificare il giunto, delimitare lo stop e consegnare alla squadra un dettaglio verificato.",
     "category": "progetti",
     "tags": [
       "piastrelle",
@@ -46,10 +46,6 @@ export const editorialGiuntoMassetto20261220: Article[] = [
     "coverTheme": "concrete",
     "ogImage": "/images/og/piastrelle-giunto-massetto-controllo-prima-posa.webp",
     "content": [
-      {
-        "type": "p",
-        "text": "Testo generato con intelligenza artificiale."
-      },
       {
         "type": "p",
         "text": "Prima di incollare le piastrelle vicino a un taglio nel massetto, verifica che tipo di discontinuità hai davanti, dove passa davvero e come il dettaglio approvato la tratta negli strati superiori. Se il disegno la mostra in un punto diverso, o nessuno riesce a dire con sicurezza che cosa rappresenta, non coprire la parte interessata. Presentare una piastrella a secco può mettere in evidenza il conflitto, ma non autorizza a riempire il taglio, a spostare il giunto o a farci passare sopra il rivestimento. Il momento utile per sciogliere il dubbio è prima che l’adesivo nasconda la linea."

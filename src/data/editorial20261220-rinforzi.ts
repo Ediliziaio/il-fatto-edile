@@ -6,7 +6,7 @@ export const editorialRinforzi20261220: Article[] = [
     "title": "Rinforzi per pensili su parete a secco: cosa controllare prima di chiuderla",
     "seoTitle": "Rinforzi per pensili su pareti a secco: controllo prima di chiudere",
     "seoDescription": "Come verificare rinforzi e quote per i pensili prima della chiusura di una parete a secco. Registro per il capocantiere ed esempio su tre porzioni.",
-    "excerpt": "Testo generato con intelligenza artificiale. Prima di chiudere verifica lato, fascia, revisione e riscontro del rinforzo previsto per il pensile.",
+    "excerpt": "Prima di chiudere verifica lato, fascia, revisione e riscontro del rinforzo previsto per il pensile.",
     "format": "news",
     "category": "progetti",
     "tags": [
@@ -43,10 +43,6 @@ export const editorialRinforzi20261220: Article[] = [
       }
     ],
     "content": [
-      {
-        "type": "p",
-        "text": "Testo generato con intelligenza artificiale."
-      },
       {
         "type": "h2",
         "text": "La chiusura è un controllo puntuale, non un giudizio su tutta la parete"
