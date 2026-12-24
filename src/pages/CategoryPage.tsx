@@ -53,17 +53,12 @@ export default function CategoryPage() {
 
       {rest.length > 0 && (
         <section aria-label={`Altri articoli: ${cat.label}`} className="mt-8 border-t-[6px] border-nero pt-6">
-          <Mosaico
-            articles={rest}
-            sezione={false}
-            inserto={guide ? undefined : <AdSlot format="halfpage" />}
-            altezzaInserto={610}
-          />
+          <Mosaico articles={rest} sezione={false} />
         </section>
       )}
 
       {guide && (
-        <section aria-labelledby="category-guide-title" className="mt-8 grid gap-x-10 gap-y-7 border-t-[6px] border-nero pt-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <section aria-labelledby="category-guide-title" className={`mt-8 grid gap-x-10 gap-y-7 border-t-[6px] border-nero pt-6 ${rest.length ? 'lg:grid-cols-[minmax(0,1fr)_300px]' : ''}`}>
           <div>
             <h2 id="category-guide-title" className="titolo max-w-3xl text-[36px] md:text-[46px]">{guide.title}</h2>
             <p className="mt-3 max-w-[72ch] text-[17px] leading-[1.55]">{guide.intro}</p>
@@ -82,13 +77,11 @@ export default function CategoryPage() {
               <Link to="/archivio" className="pulsante-vuoto">Tutti gli articoli</Link>
             </nav>
           </div>
-          <aside className="hidden md:block lg:sticky lg:top-6 lg:self-start"><AdSlot format="halfpage" /></aside>
+          {rest.length > 0 && <aside className="hidden md:block lg:sticky lg:top-6 lg:self-start"><AdSlot format="halfpage" /></aside>}
         </section>
       )}
 
-      {!guide && !rest.length && (
-        <div className="mt-8"><AdSlot format="halfpage" className="max-w-[300px]" /></div>
-      )}
+      {(guide ? !rest.length : rest.length > 0) && <AdSlot format="leaderboard" className="mt-9" />}
     </main>
   );
 }

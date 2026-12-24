@@ -136,10 +136,10 @@ export function articleJsonLd(a: Article) {
   return { 'news-article': newsArticle, 'faq-page': faqPage, breadcrumb };
 }
 
-export function formatDate(iso: string) {
+export function formatDate(iso: string, mese: 'long' | 'short' = 'long') {
   return new Date(iso + 'T12:00:00').toLocaleDateString('it-IT', {
     day: 'numeric',
-    month: 'long',
+    month: mese,
     year: 'numeric',
   });
 }

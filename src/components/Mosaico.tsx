@@ -1,33 +1,29 @@
-import type { ReactNode } from 'react';
 import type { Article } from '@/types/article';
 import { haFoto } from '@/lib/copertine';
 import { disponi } from '@/lib/mosaico';
 import { Link } from 'react-router';
+import Righe from './Righe';
 import ArticleCard, { Foto, Riferimenti, Sponsor } from './ArticleCard';
 
 /**
  * Blocchi di altezze diverse su quattro colonne; sul tablet due, pareggiate dal browser. Sul telefono le colonne si sciolgono e i
- * pezzi tornano in fila uno per uno, dal più recente.
+ * pezzi tornano in fila uno per uno, dal più recente. Oltre gli otto pezzi si passa alle righe.
  */
+const IN_VISTA = 8;
+
 export default function Mosaico({
   articles,
   sezione = true,
-  inserto,
-  altezzaInserto = 0,
 }: {
   articles: Article[];
   sezione?: boolean;
-  /** elemento fermo in cima all'ultima colonna (lo spazio pubblicitario verticale) */
-  inserto?: ReactNode;
-  altezzaInserto?: number;
 }) {
-  const { colonne, resto } = disponi(articles, 4, inserto ? altezzaInserto : 0);
+  const { colonne, resto } = disponi(articles.slice(0, IN_VISTA), 4);
   return (
     <>
       <div className="flex flex-col gap-x-10 md:max-xl:block md:max-xl:columns-2 xl:grid xl:grid-cols-4">
         {colonne.map((voci, c) => (
           <div key={c} className={`contents xl:flex xl:flex-col ${c ? 'xl:-ml-5 xl:border-l-2 xl:border-nero xl:pl-5' : ''}`}>
-            {inserto && c === colonne.length - 1 && <div className="mb-6 hidden break-inside-avoid md:block">{inserto}</div>}
             {voci.map(({ a, i, pieno }, j) => (
               <div
                 key={a.slug}
@@ -41,6 +37,7 @@ export default function Mosaico({
         ))}
       </div>
       {resto.length > 0 && <Fascia articles={resto} sezione={sezione} />}
+      <Righe articles={articles.slice(IN_VISTA)} sezione={sezione} />
     </>
   );
 }

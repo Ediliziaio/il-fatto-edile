@@ -54,8 +54,9 @@ export function FormatPage({ format }: { format: ArticleFormat }) {
         </div>
       )}
       <section aria-label={`Altri articoli: ${meta.title}`} className="mt-8 border-t-[6px] border-nero pt-6">
-        <Mosaico articles={rest} inserto={<AdSlot format="halfpage" />} altezzaInserto={610} />
+        <Mosaico articles={rest} />
       </section>
+      <AdSlot format="leaderboard" className="mt-9" />
     </main>
   );
 }

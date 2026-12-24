@@ -88,18 +88,24 @@
 }
 
 @layer components {
-  /* Il cartello di cantiere: targa gialla, bordo nero rientrato, angoli da segnale.
-     Sta fissato a un'asta nera; è l'intestazione delle sezioni. */
-  .cartello {
-    @apply inline-block bg-giallo font-titolo font-extrabold text-nero;
-    padding: 12px 20px 13px;
-    border-radius: 9px;
-    box-shadow: inset 0 0 0 3px #FBBA00, inset 0 0 0 6px #111;
+  /* L'intestazione delle sezioni: un filetto nero da cui pende il titolo sul giallo pieno */
+  .cartello { @apply inline-block bg-giallo font-titolo font-extrabold text-nero; padding: 8px 16px 11px; }
+  .asta { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-top: 6px solid #111; }
+
+  /* Tabelle: sul telefono ogni riga diventa una scheda, con la voce accanto al valore */
+  .tabella { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.375; }
+  .tabella th { @apply bg-nero px-3 py-2.5 text-left align-bottom font-semibold text-white; }
+  .tabella td { @apply border-b border-nero px-3 py-2.5 align-top; }
+  .tabella td:first-child { font-weight: 600; }
+  @media (max-width: 767px) {
+    .tabella, .tabella tbody { display: block; }
+    .tabella thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .tabella tr { display: block; padding: 12px 0 10px; border-top: 3px solid #111; }
+    .tabella td { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 12px; padding: 4px 0; border: 0; font-size: 16.5px; }
+    .tabella td::before { content: attr(data-voce); color: #54544F; font-size: 15px; }
+    .tabella td:first-child { @apply font-titolo font-extrabold; display: block; padding: 0 0 4px; font-size: 23px; line-height: 1.05; }
+    .tabella td:first-child::before { content: none; }
   }
-  .asta { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .asta::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; background: #111; }
-  .asta > * { position: relative; }
-  .asta > a { background: #fff; padding: 8px 0 8px 12px; }
 
   /* La casella del verbale di sopralluogo */
   .casella {

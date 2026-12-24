@@ -10,6 +10,9 @@ export async function render(url: string): Promise<string> {
     <StaticRouter location={url}>
       <App />
     </StaticRouter>,
+    // le pagine grandi non vanno spezzate: altrimenti React scrive «Caricamento…» al posto del testo
+    // e lascia l'articolo in un blocco nascosto, da scambiare poi con uno script
+    { progressiveChunkSize: Infinity },
   );
   await stream.allReady;
   return new Response(stream).text();
