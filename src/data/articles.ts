@@ -1,3 +1,4 @@
+import { editorialCircuitiRadianti20261224 } from "./editorial20261224-circuiti-radianti";
 import { editorialCopriferro20261223 } from "./editorial20261223-copriferro";
 import { editorialBotola20261223 } from "./editorial20261223-botola";
 import { editorialBattente20261222 } from "./editorial20261222-battente";
@@ -37,7 +38,7 @@ import { batch4 } from './articles-batch4';
 // L'indirizzo risponde 301 verso la pagina tenuta (vercel.json).
 const RITIRATI = new Set(['news-direttiva-case-green-ue', 'news-prezzi-materiali-costruzione']);
 
-export const ARTICLES: Article[] = [...editorialCopriferro20261223, ...editorialBotola20261223, ...editorialBattente20261222, ...editorialCassettaWc20261221, ...editorialControtelaio20261221, ...editorialGiuntoMassetto20261220, ...editorialRinforzi20261220, ...editorialCaroMateriali20261219, ...editorialApertura20261219, ...editorialSpalmacrediti20261219, ...editorialCaseGreen20261218, ...editorialGuaina20261218, ...editorialInserti20261218, ...editorialAncoraggi20261217, ...editorialOsb20261216, ...editorialMassetto20261216, ...editorialCollettore20261215, ...editorialScarico20261215, ...editorialBattiscopa20261214, ...editorialAttraversamenti20261214, ...editorialCampione20261213, ...editorialPonteggio20261212, ...editorialConsegne20261212, ...editorialPonte20261211, ...editorial20261211, ...condono2027, ...editorial20261117, ...editorialNative, ...batch1, ...batch2, ...batch3, ...batch4].filter((a) => !RITIRATI.has(a.slug)).sort(
+export const ARTICLES: Article[] = [...editorialCircuitiRadianti20261224, ...editorialCopriferro20261223, ...editorialBotola20261223, ...editorialBattente20261222, ...editorialCassettaWc20261221, ...editorialControtelaio20261221, ...editorialGiuntoMassetto20261220, ...editorialRinforzi20261220, ...editorialCaroMateriali20261219, ...editorialApertura20261219, ...editorialSpalmacrediti20261219, ...editorialCaseGreen20261218, ...editorialGuaina20261218, ...editorialInserti20261218, ...editorialAncoraggi20261217, ...editorialOsb20261216, ...editorialMassetto20261216, ...editorialCollettore20261215, ...editorialScarico20261215, ...editorialBattiscopa20261214, ...editorialAttraversamenti20261214, ...editorialCampione20261213, ...editorialPonteggio20261212, ...editorialConsegne20261212, ...editorialPonte20261211, ...editorial20261211, ...condono2027, ...editorial20261117, ...editorialNative, ...batch1, ...batch2, ...batch3, ...batch4].filter((a) => !RITIRATI.has(a.slug)).sort(
   (a, b) => b.publishedAt.localeCompare(a.publishedAt),
 );
 
