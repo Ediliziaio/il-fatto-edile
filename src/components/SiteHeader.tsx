@@ -48,7 +48,7 @@ export default function SiteHeader() {
   const chiudi = () => setOpen(false);
 
   const servizio = 'whitespace-nowrap py-2 font-semibold hover:bg-giallo';
-  const icona = 'flex h-11 w-11 items-center justify-center hover:bg-giallo';
+  const icona = 'flex h-11 w-11 items-center justify-center hover:bg-giallo lg:h-10';
 
   const strumenti = (
     <div className="flex items-center">
@@ -78,35 +78,27 @@ export default function SiteHeader() {
 
   return (
     <header className="bg-white">
-      {inPrima ? (
-        /* prima pagina: la scritta prende tutta la larghezza */
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="flex min-h-[40px] items-center justify-between gap-4">
-            {/* titolo della testata: unico h1 della prima pagina */}
-            <h1 className="font-titolo text-[19px] font-extrabold leading-none lg:text-[21px]">Il Fatto Edile: cantiere e sicurezza</h1>
-            <p className="ml-auto hidden whitespace-nowrap text-[15px] text-grigio lg:block xl:mx-auto">{today}</p>
-            {strumenti}
-          </div>
-          <Link to="/" onClick={chiudi} aria-label="Il Fatto Edile — home" className="block pb-3 md:pb-3.5">
-            <Marchio className="block h-[17.5vw] w-full md:h-[13.2vw] xl:h-[166px]" />
-          </Link>
+      {/* una testata sola, bassa: la prima pagina ha la scritta un po' più larga e il suo h1 al posto del motto */}
+      <div className={`mx-auto grid max-w-7xl grid-cols-[auto_1fr] items-center gap-x-3 px-4 py-2 ${inPrima ? 'pb-2.5 lg:pb-2' : ''}`}>
+        <Link to="/" onClick={chiudi} aria-label="Il Fatto Edile — home" className="block lg:row-span-2">
+          <Marchio
+            className={`block h-[42px] lg:h-[62px] ${inPrima ? 'w-[min(236px,60vw)] lg:w-[430px]' : 'w-[min(212px,54vw)] lg:w-[340px]'}`}
+          />
+        </Link>
+        <div className={`items-baseline gap-x-4 lg:col-start-2 lg:row-start-1 lg:justify-self-end ${inPrima ? 'flex col-span-2 row-start-2 mt-1.5 lg:col-span-1 lg:mt-0' : 'hidden lg:flex'}`}>
+          {inPrima ? (
+            /* titolo della testata: unico h1 della prima pagina */
+            <h1 className="font-titolo text-[17px] font-extrabold leading-none lg:text-[19px]">Il Fatto Edile: cantiere e sicurezza</h1>
+          ) : (
+            <p className="text-[15px] leading-5 text-grigio">{SITE.tagline}</p>
+          )}
+          <p className="hidden whitespace-nowrap text-[15px] leading-5 text-grigio lg:block">{today}</p>
         </div>
-      ) : (
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 lg:py-3.5">
-          <Link to="/" onClick={chiudi} aria-label="Il Fatto Edile — home" className="block shrink-0">
-            <Marchio className="block h-[42px] w-[min(212px,54vw)] lg:h-[70px] lg:w-[400px]" />
-          </Link>
-          <div className="flex flex-col items-end lg:gap-0.5">
-            <p className="hidden text-[15px] text-grigio lg:block">
-              {SITE.tagline} · {today}
-            </p>
-            {strumenti}
-          </div>
-        </div>
-      )}
+        <div className="col-start-2 row-start-1 justify-self-end lg:row-start-2">{strumenti}</div>
+      </div>
 
       {/* sezioni: una riga sola, sul telefono scorre */}
-      <nav aria-label="Navigazione principale" onClick={chiudi} className="border-b-2 border-t-[6px] border-nero bg-giallo">
+      <nav aria-label="Navigazione principale" onClick={chiudi} className="border-b-2 border-t-4 border-nero bg-giallo">
         <div className="scorre mx-auto max-w-7xl px-4">
           <ul className="flex min-w-max justify-between gap-4 lg:min-w-0 lg:gap-2">
             {SEZIONI.map((c) => (
@@ -114,7 +106,7 @@ export default function SiteHeader() {
                 <NavLink
                   to={`/categoria/${c.slug}`}
                   className={({ isActive }) =>
-                    `flex h-11 items-center whitespace-nowrap font-titolo text-[18px] font-extrabold leading-none lg:text-[clamp(16px,1.52vw,20px)] ${
+                    `flex h-11 items-center whitespace-nowrap font-titolo text-[18px] lg:h-10 font-extrabold leading-none lg:text-[clamp(16px,1.52vw,20px)] ${
                       isActive ? 'bg-nero px-2.5 text-white' : 'hover:underline hover:decoration-[3px] hover:underline-offset-4'
                     }`
                   }
