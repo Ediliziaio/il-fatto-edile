@@ -1,3 +1,11 @@
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-style: normal; font-display: swap; src: url('./assets/caratteri/barlow-condensed-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-style: normal; font-display: swap; src: url('./assets/caratteri/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 400; font-style: normal; font-display: swap; src: url('./assets/caratteri/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-style: normal; font-display: swap; src: url('./assets/caratteri/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 400; font-style: italic; font-display: swap; src: url('./assets/caratteri/barlow-latin-400-italic.woff2') format('woff2'); }
+/* Stesse misure di Barlow Condensed finché il carattere non è arrivato: i titoli non saltano */
+@font-face { font-family: 'Titoli provvisori'; src: local('Arial Narrow Bold'), local('ArialNarrow-Bold'), local('Arial Bold'), local('Arial-BoldMT'); }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -23,7 +31,7 @@
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
-    --radius: 0.625rem;
+    --radius: 0.25rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -70,16 +78,57 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-white font-sans text-nero antialiased;
   }
+  strong, b { font-weight: 600; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+  .su-nero :focus-visible { outline-color: #FBBA00; }
+  ::selection { background: #FBBA00; color: #111; }
 }
-/* Pulsante «Aggiungi ai preferiti su Google» (pagine articolo) */
-.gpref{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:12px;
-  background:#fff;color:#1f2937;font-weight:500;font-size:15px;line-height:1.2;text-decoration:none;
-  border:2px solid transparent;max-width:100%;
-  background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#FBBC05,#34A853,#4285F4,#EA4335);
-  background-origin:border-box;background-clip:padding-box,border-box;
-  box-shadow:0 1px 3px rgba(0,0,0,.08);transition:box-shadow .15s}
-.gpref:hover{box-shadow:0 3px 10px rgba(0,0,0,.14)}
-.gpref:focus-visible{outline:2px solid #4285F4;outline-offset:2px}
-.gpref svg{flex:none}
+
+@layer components {
+  /* Il cartello di cantiere: targa gialla, bordo nero rientrato, angoli da segnale.
+     Sta fissato a un'asta nera; è l'intestazione delle sezioni. */
+  .cartello {
+    @apply inline-block bg-giallo font-titolo font-extrabold text-nero;
+    padding: 12px 20px 13px;
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 3px #FBBA00, inset 0 0 0 6px #111;
+  }
+  .asta { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .asta::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; background: #111; }
+  .asta > * { position: relative; }
+  .asta > a { background: #fff; padding: 8px 0 8px 12px; }
+
+  /* La casella del verbale di sopralluogo */
+  .casella {
+    appearance: none; flex: none; width: 24px; height: 24px; margin: 0; cursor: pointer;
+    border: 3px solid #111; background: #fff center / 18px no-repeat;
+  }
+  .casella:checked { background-color: #FBBA00; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9.6 7.2 14 15.4 3.6' fill='none' stroke='%23111' stroke-width='3.2'/%3E%3C/svg%3E"); }
+
+  .titolo { @apply font-titolo font-extrabold; letter-spacing: -0.005em; line-height: 1.02; overflow-wrap: break-word; }
+  /* «impermeabilizzante» accanto alla foto non sta nei telefoni più stretti */
+  @media (max-width: 359px) { .titolo { hyphens: auto; } }
+  .collegamento { @apply font-semibold underline decoration-2 underline-offset-[3px]; }
+  .pulsante { @apply inline-flex min-h-[44px] items-center justify-center gap-2 bg-nero px-5 font-titolo text-[19px] font-extrabold leading-none text-white; }
+  .pulsante-vuoto { @apply inline-flex min-h-[44px] items-center justify-center gap-2 border-[3px] border-nero bg-white px-5 font-titolo text-[19px] font-extrabold leading-none text-nero; }
+  .campo { @apply w-full border-[3px] border-nero bg-white px-3 font-sans text-[17px] text-nero; min-height: 48px; }
+  .campo::placeholder { color: #54544F; opacity: 1; }
+
+  @media (hover: hover) {
+    .casella:not(:checked):hover { background-color: #FFF0C2; }
+    .collegamento:hover { background: #FBBA00; }
+    .pulsante:hover { background: #FBBA00; color: #111; }
+    .pulsante-vuoto:hover { background: #FBBA00; }
+  }
+
+  /* menu e tabelle che scorrono in orizzontale */
+  .scorre { overflow-x: auto; scrollbar-width: none; }
+  .scorre::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}

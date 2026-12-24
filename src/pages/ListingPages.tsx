@@ -1,9 +1,13 @@
 import { Link } from 'react-router';
 import { ARTICLES, SITE, byFormat } from '@/data/articles';
 import { useSeo } from '@/lib/seo';
-import type { ArticleFormat } from '@/types/article';
-import ArticleCard from '@/components/ArticleCard';
+import type { Article, ArticleFormat } from '@/types/article';
+import { RigaRegistro } from '@/components/Registro';
 import AdSlot from '@/components/AdSlot';
+import Apertura from '@/components/Apertura';
+import ApriPagina from '@/components/ApriPagina';
+import Mosaico from '@/components/Mosaico';
+import RimandoControlli from '@/components/RimandoControlli';
 
 const META: Record<ArticleFormat, { title: string; intro: string; path: string }> = {
   top5: {
@@ -36,27 +40,22 @@ export function FormatPage({ format }: { format: ArticleFormat }) {
   const [first, ...rest] = articles;
 
   return (
-    <main className="mx-auto max-w-7xl px-4 pt-10">
-      <header className="border-b-2 border-neutral-950 pb-4">
-        <p className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-red-700">Rubrica</p>
-        <h1 className="mt-1 font-serif text-4xl font-black text-neutral-950">{meta.title}</h1>
-        <p className="mt-2 max-w-2xl font-serif text-lg text-neutral-600">{meta.intro}</p>
-      </header>
-
-      <div className="mt-8 grid gap-10 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          {first && <ArticleCard article={first} variant="hero" />}
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {rest.map((a) => (
-              <ArticleCard key={a.slug} article={a} variant="standard" />
-            ))}
-          </div>
+    <main className="mx-auto max-w-7xl px-4 pt-5 md:pt-6">
+      <ApriPagina titolo={meta.title} nota={`${articles.length} articoli`}>
+        <p>{meta.intro}</p>
+      </ApriPagina>
+      {first && (
+        <div className="mt-7 grid gap-x-10 gap-y-7 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <Apertura article={first} sezione />
+          <aside className="flex flex-col gap-6 sm:flex-row lg:flex-col">
+            <AdSlot format="rectangle" className="sm:!w-[300px]" />
+            <RimandoControlli articles={articles} titolo="da queste guide" />
+          </aside>
         </div>
-        <aside className="space-y-8">
-          <div className="flex justify-center"><AdSlot format="rectangle" /></div>
-          <div className="flex justify-center"><AdSlot format="halfpage" /></div>
-        </aside>
-      </div>
+      )}
+      <section aria-label={`Altri articoli: ${meta.title}`} className="mt-8 border-t-[6px] border-nero pt-6">
+        <Mosaico articles={rest} inserto={<AdSlot format="halfpage" />} altezzaInserto={610} />
+      </section>
     </main>
   );
 }
@@ -68,19 +67,29 @@ export function ArchivePage() {
     canonical: `${SITE.domain}/archivio`,
   });
 
+  // registro per mese, dal più recente
+  const mesi: { mese: string; articoli: Article[] }[] = [];
+  for (const a of ARTICLES) {
+    const mese = new Date(`${a.publishedAt}T12:00:00`).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+    if (mesi.at(-1)?.mese !== mese) mesi.push({ mese, articoli: [] });
+    mesi.at(-1)!.articoli.push(a);
+  }
+
   return (
-    <main className="mx-auto max-w-4xl px-4 pt-10">
-      <header className="border-b-2 border-neutral-950 pb-4">
-        <h1 className="font-serif text-4xl font-black text-neutral-950">Archivio</h1>
-        <p className="mt-2 font-serif text-lg text-neutral-600">{ARTICLES.length} articoli pubblicati</p>
-      </header>
-      <div className="mt-6">
-        {ARTICLES.map((a, i) => (
-          <ArticleCard key={a.slug} article={a} variant="compact" rank={i + 1} />
-        ))}
-      </div>
-      <p className="mt-10 text-center">
-        <Link to="/" className="font-sans text-sm font-bold text-red-700 hover:underline">← Torna alla home</Link>
+    <main className="mx-auto max-w-7xl px-4 pt-5 md:pt-6">
+      <ApriPagina titolo="Archivio">
+        <p>{ARTICLES.length} articoli pubblicati</p>
+      </ApriPagina>
+      {mesi.map(({ mese, articoli }) => (
+        <section key={mese} className="mt-8 grid border-t-[6px] border-nero pt-3 md:grid-cols-[190px_minmax(0,1fr)] md:gap-x-10">
+          <h2 className="titolo pb-2 text-[30px] md:sticky md:top-4 md:self-start">{mese[0].toUpperCase() + mese.slice(1)}</h2>
+          <div className="divide-y divide-nero">
+            {articoli.map((a) => <RigaRegistro key={a.slug} article={a} />)}
+          </div>
+        </section>
+      ))}
+      <p className="mt-8">
+        <Link to="/" className="collegamento inline-block py-2 text-[17px]">Torna alla prima pagina</Link>
       </p>
     </main>
   );

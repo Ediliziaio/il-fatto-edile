@@ -1,15 +1,21 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // sul telefono gli stili al passaggio del mouse resterebbero accesi dopo il tocco
+  future: { hoverOnlyWhenSupported: true },
   darkMode: ["class"],
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        serif: ["Playfair Display", "Georgia", "serif"],
-        body: ["Source Serif 4", "Georgia", "serif"],
+        sans: ["Barlow", "system-ui", "sans-serif"],
+        titolo: ["Barlow Condensed", "Titoli provvisori", "Arial Narrow", "sans-serif"],
       },
       colors: {
+        nero: "#111111",
+        giallo: "#FBBA00",
+        grigio: "#54544F",
+        filo: "#C9C8C2",
+        cemento: "#F3F3F0",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

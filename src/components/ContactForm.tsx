@@ -82,18 +82,20 @@ export default function ContactForm(){
   useEffect(()=>{if(ref.current) return collega(ref.current)},[]);
   return <div className="richiesta-testata">
     <style>{`
-.richiesta-testata{max-width:680px;margin:20px auto;color:#17283a;font:16px/1.5 system-ui,sans-serif}
-.richiesta-testata form{display:grid;gap:16px;border:1px solid #d5dce2;border-top:4px solid #971720;border-radius:8px;padding:clamp(14px,3vw,26px);background:white;min-width:0}
+.richiesta-testata{max-width:760px;font-size:17px;line-height:1.5}
+.richiesta-testata form{display:grid;gap:16px;border:3px solid #111;border-top-width:10px;padding:clamp(16px,3vw,28px);background:#fff;min-width:0}
 .richiesta-testata fieldset{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;padding:0;border:0;margin:0}
-.richiesta-testata label{display:block;font:600 15px/1.45 system-ui,sans-serif;color:#17283a;min-width:0}
-.richiesta-testata :is(input:not([type=checkbox]),textarea,select){display:block;font:400 16px/1.45 system-ui,sans-serif;border:1px solid #8797a6;border-radius:5px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:10px;background:white;color:#17283a;margin-top:5px}
-.richiesta-testata :focus-visible{outline:3px solid #971720;outline-offset:2px}
-.richiesta-testata button[type=submit],.richiesta-testata a.autore{background:#971720;color:white;padding:13px 18px;font-weight:650;border-radius:5px;cursor:pointer;text-align:center;border:0}
-.richiesta-testata a,.richiesta-testata button[type=button]{color:#971720;text-decoration:underline;cursor:pointer;font:inherit}
+.richiesta-testata label{display:block;font-weight:600;font-size:16px;line-height:1.4;min-width:0}
+.richiesta-testata :is(input:not([type=checkbox]),textarea,select){display:block;font:400 17px/1.4 Barlow,system-ui,sans-serif;border:2px solid #111;border-radius:0;width:100%;min-width:0;max-width:100%;min-height:48px;box-sizing:border-box;padding:10px 12px;background-color:#fff;color:#111;margin-top:5px}
+.richiesta-testata input[type=checkbox]{margin:0 8px 0 0;vertical-align:-6px}
+.richiesta-testata ::placeholder{color:#54544F;opacity:1}
+.richiesta-testata button[type=submit],.richiesta-testata a.autore{display:block;background:#111;color:#fff;padding:14px 20px;font:800 21px/1 "Barlow Condensed",sans-serif;cursor:pointer;text-align:center;text-decoration:none;border:0}
+.richiesta-testata button[type=submit]:hover,.richiesta-testata a.autore:hover{background:#FBBA00;color:#111}
+.richiesta-testata a:not(.autore),.richiesta-testata button[type=button]{color:#111;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;font:inherit;font-weight:600}
 .richiesta-testata button[type=button]{background:none;border:0;padding:0}
-.richiesta-testata small{display:block;font:400 14px/1.5 system-ui,sans-serif}
-.richiesta-testata [role=alert]{color:#a41616}
-.richiesta-testata [role=status]{background:#e8f6ec;padding:20px}
+.richiesta-testata small{display:block;font-weight:400;font-size:15px;line-height:1.45}
+.richiesta-testata [role=alert]{color:#B3261E;font-weight:600}
+.richiesta-testata [role=status]{background:#FBBA00;padding:20px;font-weight:600}
 .richiesta-testata [hidden]{display:none!important}
 `}</style>
     <form ref={ref} method="post" aria-label="Scrivi alla testata">
@@ -114,7 +116,7 @@ export default function ContactForm(){
         <label>Come preferisci ricevere risposta?<select name="risposta"><option>Email</option><option>Telefono</option></select></label>
         <label><span data-tel="">Telefono (facoltativo)</span><input name="telefono" type="tel" autoComplete="tel" maxLength={30} pattern=".*[0-9].*"/></label>
         <input hidden tabIndex={-1} autoComplete="off" name="sito_web" aria-hidden="true"/>
-        <label><input type="checkbox" name="privacy" value="si" required/> Ho letto l’<a href="/privacy" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per ricevere risposta. *</label>
+        <label><input className="casella" type="checkbox" name="privacy" value="si" required/> Ho letto l’<a href="/privacy" target="_blank" rel="noopener">informativa privacy</a> e acconsento al trattamento dei dati per ricevere risposta. *</label>
         <small>* Campi obbligatori</small>
         <div role="alert" hidden></div>
         <button type="submit">Invia richiesta</button>

@@ -2,7 +2,8 @@ import { useSearchParams } from 'react-router';
 import { ARTICLES, SITE } from '@/data/articles';
 import { useSeo } from '@/lib/seo';
 import type { Article } from '@/types/article';
-import ArticleCard from '@/components/ArticleCard';
+import { RigaRegistro } from '@/components/Registro';
+import ApriPagina from '@/components/ApriPagina';
 import AdSlot from '@/components/AdSlot';
 import { Search } from 'lucide-react';
 import { useState } from 'react';
@@ -48,48 +49,44 @@ export function SearchPage() {
     : [];
 
   return (
-    <main className="mx-auto max-w-4xl px-4 pt-10">
-      <header className="border-b-2 border-neutral-950 pb-4">
-        <h1 className="font-serif text-4xl font-black text-neutral-950">Cerca nel sito</h1>
-      </header>
-
-      <form
-        className="mt-6 flex gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setParams(input.trim() ? { q: input.trim() } : {});
-        }}
-      >
-        <label htmlFor="search-input" className="sr-only">Cerca articoli</label>
-        <input
-          id="search-input"
-          type="search"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Cerca: bonus, serramenti, BIM, sicurezza…"
-          autoFocus
-          className="w-full border border-neutral-300 px-4 py-3 font-sans text-sm focus:border-red-700 focus:outline-none"
-        />
-        <button type="submit" className="flex shrink-0 items-center gap-2 bg-red-700 px-5 py-3 font-sans text-sm font-bold uppercase tracking-wider text-white hover:bg-red-600">
-          <Search className="h-4 w-4" /> Cerca
-        </button>
-      </form>
+    <main className="mx-auto max-w-7xl px-4 pt-5 md:pt-6">
+      <ApriPagina titolo="Cerca nel sito">
+        <form
+          className="flex"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setParams(input.trim() ? { q: input.trim() } : {});
+          }}
+        >
+          <label htmlFor="search-input" className="sr-only">Cerca articoli</label>
+          <input
+            id="search-input"
+            type="search"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Cerca: bonus, serramenti, BIM, sicurezza…"
+            autoFocus
+            className="campo"
+          />
+          <button type="submit" className="pulsante shrink-0 hover:!bg-white">
+            <Search className="h-5 w-5" strokeWidth={2.6} aria-hidden /> Cerca
+          </button>
+        </form>
+      </ApriPagina>
 
       {q && (
-        <p className="mt-6 font-sans text-sm text-neutral-600" role="status">
+        <p className="mt-6 border-t-[6px] border-nero pt-3 text-[17px] font-semibold" role="status">
           {results.length > 0
             ? `${results.length} risultati per «${q}»`
             : `Nessun risultato per «${q}». Prova con un termine più generale.`}
         </p>
       )}
 
-      <div className="mt-6">
-        {results.map((a, i) => (
-          <ArticleCard key={a.slug} article={a} variant="compact" rank={i + 1} />
-        ))}
+      <div className="divide-y divide-nero">
+        {results.map((a) => <RigaRegistro key={a.slug} article={a} />)}
       </div>
 
-      <AdSlot format="leaderboard" className="mt-12" />
+      <AdSlot format="leaderboard" className="mt-10" />
     </main>
   );
 }

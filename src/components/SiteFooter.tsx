@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { CATEGORIES, SITE } from '@/data/articles';
 import { inviaLead } from '@/lib/eicLead';
-import logo from '@/assets/logo.png';
+import Marchio from './Marchio';
 
 type StatoIscrizione = 'idle' | 'invio' | 'ok' | 'errore';
 
@@ -26,23 +26,23 @@ export default function SiteFooter() {
   }
 
   return (
-    <footer className="mt-16 bg-neutral-950 text-neutral-300">
+    <footer className="mt-14">
       {/* newsletter */}
-      <div id="newsletter" className="border-b border-neutral-800">
-        <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-12 md:flex-row md:items-center md:justify-between">
+      <div id="newsletter" className="scroll-mt-4 border-y-[6px] border-nero bg-giallo">
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 py-7 md:grid-cols-2 md:items-center md:gap-12">
           <div>
-            <h2 className="font-serif text-2xl font-black text-white">La newsletter del cantiere</h2>
-            <p className="mt-1 max-w-xl font-sans text-sm text-neutral-400">
+            <h2 className="titolo text-[32px] md:text-[40px]">La newsletter del cantiere</h2>
+            <p className="mt-1.5 max-w-xl text-[16px] leading-snug">
               Ogni mattina alle 7: normativa, bonus, mercato e le guide essenziali per chi costruisce. Gratis, senza spam.
             </p>
           </div>
           {stato === 'ok' ? (
-            <p role="status" className="w-full max-w-md font-sans text-sm text-white">
+            <p role="status" className="w-full border-[3px] border-nero bg-white p-4 text-[17px]">
               Iscrizione registrata per <strong>{email.trim()}</strong>. Grazie!
             </p>
           ) : (
-            <div className="w-full max-w-md">
-              <form className="flex w-full gap-2" onSubmit={iscrivi}>
+            <div className="w-full">
+              <form className="flex w-full" onSubmit={iscrivi}>
                 <label htmlFor="nl-email" className="sr-only">Indirizzo email</label>
                 <input
                   id="nl-email"
@@ -54,18 +54,14 @@ export default function SiteFooter() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="La tua email"
                   aria-describedby={stato === 'errore' ? 'nl-errore' : undefined}
-                  className="w-full border border-neutral-700 bg-neutral-900 px-4 py-2.5 font-sans text-sm text-white placeholder:text-neutral-500 focus:border-red-600 focus:outline-none"
+                  className="campo"
                 />
-                <button
-                  type="submit"
-                  disabled={stato === 'invio'}
-                  className="shrink-0 bg-red-700 px-5 py-2.5 font-sans text-sm font-bold uppercase tracking-wider text-white hover:bg-red-600 disabled:cursor-wait disabled:opacity-70"
-                >
+                <button type="submit" disabled={stato === 'invio'} className="pulsante shrink-0 hover:!bg-white disabled:cursor-wait">
                   {stato === 'invio' ? 'Invio…' : 'Iscriviti'}
                 </button>
               </form>
               {stato === 'errore' && (
-                <p id="nl-errore" role="alert" className="mt-2 font-sans text-xs font-semibold text-red-400">
+                <p id="nl-errore" role="alert" className="mt-2 text-[16px] font-semibold">
                   Invio non riuscito. Riprova tra poco.
                 </p>
               )}
@@ -74,48 +70,37 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      {/* colonne */}
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-4">
-        <div>
-          <img src={logo} alt="Il Fatto Edile" width={160} height={40} loading="lazy" className="h-10 w-auto bg-white p-1" />
-          <p className="mt-4 max-w-xs font-sans text-sm leading-relaxed text-neutral-400">
-            {SITE.tagline}. News, classifiche e guide per imprese edili, tecnici e professionisti delle costruzioni.
-          </p>
+      <div className="su-nero bg-nero text-white">
+        <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-7 px-4 pb-7 pt-9 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div>
+            <Marchio className="block h-[56px] w-[282px]" />
+            <p className="mt-4 max-w-xs text-[16px] leading-snug text-filo">
+              {SITE.tagline}. News, classifiche e guide per imprese edili, tecnici e professionisti delle costruzioni.
+            </p>
+          </div>
+          {/* sul telefono i due elenchi di sezioni stanno affiancati */}
+          <div className="grid grid-cols-2 gap-x-6 md:contents">
+            <Colonna titolo="Sezioni" etichetta="Sezioni del sito" voci={CATEGORIES.slice(0, 4).map((c) => [`/categoria/${c.slug}`, c.label])} />
+            <Colonna titolo="Approfondimenti" etichetta="Approfondimenti" voci={CATEGORIES.slice(4).map((c) => [`/categoria/${c.slug}`, c.label])} />
+          </div>
+          <Colonna
+            titolo="Testata"
+            etichetta="Informazioni"
+            doppia
+            voci={[
+              ['/checklist', 'Indice checklist'],
+              ['/domande', 'Domande e risposte'],
+              ['/archivio', 'Archivio articoli'],
+              ['/chi-siamo', 'Chi siamo'],
+              ['/diventa-autore', 'Diventa autore'],
+              ['/contatti', 'Contatti e pubblicità'],
+              ['/privacy', 'Privacy Policy'],
+              ['/cookie-policy', 'Cookie Policy'],
+            ]}
+          />
         </div>
-        <nav aria-label="Sezioni del sito">
-          <h3 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-white">Sezioni</h3>
-          <ul className="mt-4 space-y-2">
-            {CATEGORIES.slice(0, 4).map((c) => (
-              <li key={c.slug}><Link className="font-sans text-sm hover:text-white" to={`/categoria/${c.slug}`}>{c.label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Approfondimenti">
-          <h3 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-white">Approfondimenti</h3>
-          <ul className="mt-4 space-y-2">
-            {CATEGORIES.slice(4).map((c) => (
-              <li key={c.slug}><Link className="font-sans text-sm hover:text-white" to={`/categoria/${c.slug}`}>{c.label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Informazioni">
-          <h3 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-white">Testata</h3>
-          <ul className="mt-4 space-y-2">
-            <li><Link className="font-sans text-sm hover:text-white" to="/checklist">Indice checklist</Link></li>
-            <li><Link className="font-sans text-sm hover:text-white" to="/domande">Domande e risposte</Link></li>
-            <li><Link className="font-sans text-sm hover:text-white" to="/archivio">Archivio articoli</Link></li>
-            <li><Link className="font-sans text-sm hover:text-white" to="/chi-siamo">Chi siamo</Link></li>
-            <li><Link className="font-sans text-sm hover:text-white" to="/diventa-autore">Diventa autore</Link></li>
-            <li><Link className="font-sans text-sm hover:text-white" to="/contatti">Contatti e pubblicità</Link></li>
-            <li><Link className="font-sans text-sm hover:text-white" to="/privacy">Privacy Policy</Link></li>
-            <li><Link className="font-sans text-sm hover:text-white" to="/cookie-policy">Cookie Policy</Link></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div className="border-t border-neutral-800">
-        <div className="mx-auto max-w-7xl px-4 py-5">
-          <p className="mt-4 font-sans text-xs text-neutral-500">
+        <div className="mx-auto max-w-7xl px-4 pb-7">
+          <p className="border-t border-[#4A4A46] pt-4 text-[14px] leading-relaxed text-filo">
             © 2026 {SITE.name} — Periodico digitale di informazione sull’edilizia. Tutti i diritti riservati.
             <br />
             Editore: Domus Group S.r.l. — Via Aurelio Saffi 29, 20123 Milano (MI) — P.IVA 13132010961
@@ -123,5 +108,20 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function Colonna({ titolo, etichetta, voci, doppia = false }: { titolo: string; etichetta: string; voci: [string, string][]; doppia?: boolean }) {
+  return (
+    <nav aria-label={etichetta}>
+      <h3 className="font-titolo text-[21px] font-extrabold leading-none text-giallo">{titolo}</h3>
+      <ul className={`mt-2 ${doppia ? 'grid grid-cols-2 gap-x-6 md:block' : ''}`}>
+        {voci.map(([to, label]) => (
+          <li key={to}>
+            <Link className="flex min-h-[40px] items-center text-[16px] leading-tight hover:underline md:min-h-[32px]" to={to}>{label}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

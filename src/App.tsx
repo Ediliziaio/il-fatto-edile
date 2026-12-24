@@ -21,9 +21,13 @@ const QuestionsPage = lazy(() => import('@/pages/QuestionsPage'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const meta = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (meta) meta.scrollIntoView();
+    else window.scrollTo(0, 0);
+    // solo al cambio di pagina: dentro la stessa pagina l'ancora la segue il browser
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
   return null;
 }
@@ -34,7 +38,7 @@ export default function App() {
       <ScrollToTop />
       <SiteHeader />
       <div className="flex-1">
-        <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-24 font-serif text-lg text-neutral-500">Caricamento…</div>}>
+        <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-24 text-lg text-grigio">Caricamento…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/articolo/:slug" element={<ArticlePage />} />

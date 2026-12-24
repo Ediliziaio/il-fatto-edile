@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Cookie, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 const CONSENT_KEY = 'ife-cookie-consent-v1';
 
@@ -46,10 +46,10 @@ function Toggle({
   onChange?: (v: boolean) => void;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-neutral-100 py-3 last:border-0">
+    <div className="flex items-start justify-between gap-4 border-b border-nero py-2.5 last:border-0">
       <div>
-        <p className="font-sans text-sm font-bold text-neutral-900">{label}</p>
-        <p className="mt-0.5 font-sans text-xs leading-relaxed text-neutral-500">{desc}</p>
+        <p className="text-[16px] font-semibold leading-tight">{label}</p>
+        <p className="mt-0.5 text-[14px] leading-snug text-grigio">{desc}</p>
       </div>
       <button
         role="switch"
@@ -57,14 +57,12 @@ function Toggle({
         aria-label={label}
         disabled={disabled}
         onClick={() => onChange?.(!checked)}
-        className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors ${
-          checked ? 'bg-red-700' : 'bg-neutral-300'
-        } ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
+        className={`relative mt-0.5 h-8 w-14 shrink-0 border-[3px] border-nero ${
+          checked ? 'bg-giallo' : 'bg-white'
+        } ${disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
       >
         <span
-          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
-            checked ? 'left-[22px]' : 'left-0.5'
-          }`}
+          className={`absolute top-[3px] h-5 w-5 bg-nero ${checked ? 'right-[3px]' : 'left-[3px]'}`}
         />
       </button>
     </div>
@@ -108,40 +106,35 @@ export default function CookieBanner() {
       role="dialog"
       aria-modal="true"
       aria-label="Consenso cookie"
-      className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-neutral-950 bg-white shadow-[0_-8px_30px_rgba(0,0,0,0.15)]"
+      className="fixed inset-x-0 bottom-0 z-50 border-t-[6px] border-nero bg-white"
     >
-      <div className="mx-auto max-w-7xl px-4 py-5">
+      <div className="mx-auto max-h-[85vh] max-w-7xl overflow-y-auto px-4 py-2.5 md:py-4">
         {!customizing ? (
-          <div className="flex flex-col gap-4 md:flex-row md:items-center">
-            <div className="flex flex-1 items-start gap-3">
-              <Cookie className="mt-1 h-6 w-6 shrink-0 text-red-700" aria-hidden />
-              <div>
-                <h2 className="font-serif text-lg font-black text-neutral-950">Questo sito usa i cookie</h2>
-                <p className="mt-1 max-w-3xl font-sans text-[13px] leading-relaxed text-neutral-600">
-                  Utilizziamo cookie tecnici necessari al funzionamento e — previo consenso — cookie di analisi e di
-                  marketing, anche per mostrarti pubblicità pertinente con i contenuti de Il Fatto Edile. Puoi
-                  accettare tutto, rifiutare i cookie non necessari o personalizzare le preferenze. Dettagli nella{' '}
-                  <Link to="/cookie-policy" className="font-semibold text-red-700 underline">Cookie Policy</Link> e
-                  nella <Link to="/privacy" className="font-semibold text-red-700 underline">Privacy Policy</Link>.
-                </p>
-              </div>
+          <div className="grid gap-x-10 gap-y-2.5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            {/* sul telefono titolo e testo stanno in un solo capoverso: il banner non copre la pagina */}
+            <div className="text-[13px] leading-[1.3] md:text-[15px] md:leading-[1.45]">
+              <h2 className="inline font-semibold md:titolo md:mb-1 md:block md:text-[24px]">Questo sito usa i cookie</h2>{' '}
+              <p className="inline max-w-[95ch] md:block">
+                Utilizziamo cookie tecnici necessari al funzionamento e — previo consenso — cookie di analisi e di
+                marketing, anche per mostrarti pubblicità pertinente con i contenuti de Il Fatto Edile. Puoi
+                accettare tutto, rifiutare i cookie non necessari o personalizzare le preferenze. Dettagli nella{' '}
+                <Link to="/cookie-policy" className="collegamento">Cookie Policy</Link> e
+                nella <Link to="/privacy" className="collegamento">Privacy Policy</Link>.
+              </p>
             </div>
-            <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col lg:flex-row">
-              <button
-                onClick={() => setCustomizing(true)}
-                className="border border-neutral-950 px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-neutral-950 hover:bg-neutral-100"
-              >
+            <div className="grid grid-cols-[auto_1fr_1fr] gap-2 md:flex">
+              <button onClick={() => setCustomizing(true)} className="pulsante-vuoto !px-2.5 !text-[17px] md:!px-5 md:!text-[19px]">
                 Personalizza
               </button>
               <button
                 onClick={() => close({ necessary: true, analytics: false, marketing: false })}
-                className="border border-neutral-950 px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-neutral-950 hover:bg-neutral-100"
+                className="pulsante !px-2.5 !text-[17px] md:!px-5 md:!text-[19px]"
               >
                 Rifiuta
               </button>
               <button
                 onClick={() => close({ necessary: true, analytics: true, marketing: true })}
-                className="bg-red-700 px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-white hover:bg-red-600"
+                className="pulsante !px-2.5 !text-[17px] md:!px-5 md:!text-[19px]"
               >
                 Accetta tutti
               </button>
@@ -150,12 +143,12 @@ export default function CookieBanner() {
         ) : (
           <div>
             <div className="flex items-center justify-between">
-              <h2 className="font-serif text-lg font-black text-neutral-950">Preferenze cookie</h2>
-              <button onClick={() => setCustomizing(false)} aria-label="Chiudi preferenze" className="p-1 hover:text-red-700">
-                <X className="h-5 w-5" />
+              <h2 className="titolo text-[26px]">Preferenze cookie</h2>
+              <button onClick={() => setCustomizing(false)} aria-label="Chiudi preferenze" className="-mr-2 flex h-11 w-11 items-center justify-center hover:bg-giallo">
+                <X className="h-6 w-6" strokeWidth={2.6} />
               </button>
             </div>
-            <div className="mt-2 max-w-3xl">
+            <div className="max-w-3xl">
               <Toggle
                 label="Cookie tecnici (necessari)"
                 desc="Indispensabili per navigazione, sicurezza e salvataggio di questa preferenza. Non richiedono consenso."
@@ -175,17 +168,11 @@ export default function CookieBanner() {
                 onChange={setMarketing}
               />
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button
-                onClick={() => close({ necessary: true, analytics, marketing })}
-                className="bg-red-700 px-5 py-2 font-sans text-xs font-bold uppercase tracking-wider text-white hover:bg-red-600"
-              >
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button onClick={() => close({ necessary: true, analytics, marketing })} className="pulsante">
                 Salva preferenze
               </button>
-              <button
-                onClick={() => close({ necessary: true, analytics: true, marketing: true })}
-                className="border border-neutral-950 px-5 py-2 font-sans text-xs font-bold uppercase tracking-wider text-neutral-950 hover:bg-neutral-100"
-              >
+              <button onClick={() => close({ necessary: true, analytics: true, marketing: true })} className="pulsante-vuoto">
                 Accetta tutti
               </button>
             </div>

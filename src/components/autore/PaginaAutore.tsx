@@ -59,7 +59,7 @@ function Sezioni({ voci }: { voci: Sezione[] }) {
     const Elenco = passaggi ? "ol" : "ul";
     return (
       <section key={titolo}>
-        <h2 className="font-serif font-black">{titolo}</h2>
+        <h2 className="titolo">{titolo}</h2>
         {testo?.map((t) => <p key={t}>{t}</p>)}
         {elenco && <Elenco>{elenco.map((v) => <li key={v}>{v}</li>)}</Elenco>}
       </section>
@@ -69,17 +69,17 @@ function Sezioni({ voci }: { voci: Sezione[] }) {
 
 export default function PaginaAutore() {
   return (
-    <div className="da" style={{ "--ma-colore": "#b91c1c" } as CSSProperties}>
+    <div className="da" style={{ "--ma-colore": "#111111" } as CSSProperties}>
       <p className="da-intro">{INTRO}</p>
       <a className="da-salta" href="#candidatura">Vai al modulo</a>
       <Sezioni voci={PRIMA} />
-      <h2 className="font-serif font-black">Invia la candidatura</h2>
+      <h2 className="titolo">Invia la candidatura</h2>
       <ModuloAutore
         formId="93e1ebce-be4f-453d-9833-de61c60b4a93"
         argomenti={["Sicurezza e D.Lgs. 81/2008","Ponteggi e opere provvisionali","Organizzazione del cantiere","BIM e digitale","Materiali in opera"]}
         esempio="Es. I dieci minuti prima di salire sul ponteggio: la verifica che faccio ogni mattina e cosa annoto sul registro."
         privacyHref="/privacy"
-        colore="#b91c1c"
+        colore="#111111"
       />
       <Sezioni voci={DOPO} />
     </div>

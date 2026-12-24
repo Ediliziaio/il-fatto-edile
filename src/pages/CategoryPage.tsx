@@ -2,8 +2,11 @@ import { useParams, Link } from 'react-router';
 import { CATEGORIES, SITE, byCategory } from '@/data/articles';
 import { useSeo } from '@/lib/seo';
 import type { CategorySlug } from '@/types/article';
-import ArticleCard from '@/components/ArticleCard';
 import AdSlot from '@/components/AdSlot';
+import Apertura from '@/components/Apertura';
+import ApriPagina from '@/components/ApriPagina';
+import Mosaico from '@/components/Mosaico';
+import RimandoControlli from '@/components/RimandoControlli';
 import { CATEGORY_GUIDES } from '@/data/categoryGuides';
 
 export default function CategoryPage() {
@@ -20,9 +23,9 @@ export default function CategoryPage() {
 
   if (!cat) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-24 text-center">
-        <h1 className="font-serif text-3xl font-black">Sezione non trovata</h1>
-        <Link to="/" className="mt-4 inline-block font-sans text-sm font-bold text-red-700 hover:underline">← Torna alla home</Link>
+      <main className="mx-auto max-w-3xl px-4 py-20 text-center">
+        <h1 className="titolo text-[46px]">Sezione non trovata</h1>
+        <Link to="/" className="collegamento mt-4 inline-block py-2 text-[17px]">Torna alla prima pagina</Link>
       </main>
     );
   }
@@ -31,52 +34,60 @@ export default function CategoryPage() {
   const guide = CATEGORY_GUIDES[cat.slug];
 
   return (
-    <main className="mx-auto max-w-7xl px-4 pt-10">
-      <header className="border-b-2 border-neutral-950 pb-4">
-        <p className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-red-700">Sezione</p>
-        <h1 className="mt-1 font-serif text-4xl font-black text-neutral-950">{cat.label}</h1>
-        <p className="mt-2 max-w-2xl font-serif text-lg text-neutral-600">{cat.description}</p>
-      </header>
+    <main className="mx-auto max-w-7xl px-4 pt-5 md:pt-6">
+      <ApriPagina titolo={cat.label} nota={articles.length === 1 ? '1 articolo' : `${articles.length} articoli`}>
+        <p>{cat.description}</p>
+      </ApriPagina>
 
-      {articles.length === 0 ? (
-        <p className="py-16 font-serif text-lg text-neutral-600">Nessun articolo in questa sezione al momento.</p>
+      {!first ? (
+        <p className="py-16 text-lg">Nessun articolo in questa sezione al momento.</p>
       ) : (
-        <>
-          <div className="mt-8 grid gap-10 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              {first && <ArticleCard article={first} variant="hero" />}
-              <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                {rest.map((a) => (
-                  <ArticleCard key={a.slug} article={a} variant="standard" />
-                ))}
-              </div>
-            </div>
-            <aside className="space-y-8">
-              <div className="flex justify-center"><AdSlot format="rectangle" /></div>
-              <div className="flex justify-center"><AdSlot format="halfpage" /></div>
-            </aside>
-          </div>
-        </>
+        <div className="mt-7 grid gap-x-10 gap-y-7 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <Apertura article={first} />
+          <aside className="flex flex-col gap-6 sm:flex-row lg:flex-col">
+            <AdSlot format="rectangle" className="!w-auto sm:!w-[300px]" />
+            <RimandoControlli articles={articles} ambito={cat.slug} titolo="da questa sezione" />
+          </aside>
+        </div>
       )}
-      {guide && (
-        <section aria-labelledby="category-guide-title" className="mt-12 border-t border-neutral-200 py-10">
-          <h2 id="category-guide-title" className="max-w-3xl font-serif text-2xl font-bold text-neutral-950">{guide.title}</h2>
-          <p className="mt-4 max-w-3xl font-body text-base leading-relaxed text-neutral-700">{guide.intro}</p>
-          <ol className="mt-8 grid gap-8 md:grid-cols-2">
-            {guide.steps.map((step, index) => (
-              <li key={step.title}>
-                <h3 className="font-sans text-lg font-bold text-neutral-950">{index + 1}. {step.title}</h3>
-                <p className="mt-2 font-body text-base leading-relaxed text-neutral-700">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 max-w-3xl font-body text-base leading-relaxed text-neutral-700">{guide.closing}</p>
-          <nav aria-label="Approfondimenti della sezione" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 font-sans text-sm font-bold text-red-700">
-            <Link to="/checklist" className="underline underline-offset-4">Checklist di cantiere</Link>
-            <Link to="/domande" className="underline underline-offset-4">Domande e risposte</Link>
-            <Link to="/archivio" className="underline underline-offset-4">Tutti gli articoli</Link>
-          </nav>
+
+      {rest.length > 0 && (
+        <section aria-label={`Altri articoli: ${cat.label}`} className="mt-8 border-t-[6px] border-nero pt-6">
+          <Mosaico
+            articles={rest}
+            sezione={false}
+            inserto={guide ? undefined : <AdSlot format="halfpage" />}
+            altezzaInserto={610}
+          />
         </section>
+      )}
+
+      {guide && (
+        <section aria-labelledby="category-guide-title" className="mt-8 grid gap-x-10 gap-y-7 border-t-[6px] border-nero pt-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div>
+            <h2 id="category-guide-title" className="titolo max-w-3xl text-[36px] md:text-[46px]">{guide.title}</h2>
+            <p className="mt-3 max-w-[72ch] text-[17px] leading-[1.55]">{guide.intro}</p>
+            <ol className="mt-5 grid gap-x-10 md:grid-cols-2">
+              {guide.steps.map((step, index) => (
+                <li key={step.title} className="border-t-2 border-nero py-4">
+                  <h3 className="titolo text-[25px]">{index + 1}. {step.title}</h3>
+                  <p className="mt-2 text-[16.5px] leading-[1.55]">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="max-w-[72ch] border-t-2 border-nero pt-4 text-[17px] leading-[1.55]">{guide.closing}</p>
+            <nav aria-label="Approfondimenti della sezione" className="mt-4 flex flex-wrap gap-3">
+              <Link to="/checklist" className="pulsante-vuoto">Checklist di cantiere</Link>
+              <Link to="/domande" className="pulsante-vuoto">Domande e risposte</Link>
+              <Link to="/archivio" className="pulsante-vuoto">Tutti gli articoli</Link>
+            </nav>
+          </div>
+          <aside className="hidden md:block lg:sticky lg:top-6 lg:self-start"><AdSlot format="halfpage" /></aside>
+        </section>
+      )}
+
+      {!guide && !rest.length && (
+        <div className="mt-8"><AdSlot format="halfpage" className="max-w-[300px]" /></div>
       )}
     </main>
   );

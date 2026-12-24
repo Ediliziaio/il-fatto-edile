@@ -1,40 +1,56 @@
 import ContactForm from "../components/ContactForm";
 import type { ReactNode } from 'react';
+import ApriPagina from '@/components/ApriPagina';
+import PagineTestata from '@/components/PagineTestata';
 import { SITE } from '@/data/articles';
 import { useSeo } from '@/lib/seo';
 
 function LegalLayout({
   title,
   updated,
+  modulo,
+  legale = false,
   children,
 }: {
   title: string;
   updated: string;
+  /** modulo da tenere accanto al testo, al posto della colonna di servizio */
+  modulo?: ReactNode;
+  legale?: boolean;
   children: ReactNode;
 }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 pt-10">
-      <header className="border-b-2 border-neutral-950 pb-4">
-        <p className="font-sans text-xs font-bold uppercase tracking-[0.25em] text-red-700">Informazioni legali</p>
-        <h1 className="mt-1 font-serif text-4xl font-black text-neutral-950">{title}</h1>
-        <p className="mt-2 font-sans text-xs text-neutral-500">Ultimo aggiornamento: {updated}</p>
-      </header>
-      <div className="legal-body pb-4">{children}</div>
+    <main className="mx-auto max-w-7xl px-4 pt-5 md:pt-6">
+      <ApriPagina titolo={title}>
+        {legale && <p>Informazioni legali</p>}
+        <p>Ultimo aggiornamento: {updated}</p>
+      </ApriPagina>
+      {modulo ? (
+        <div className="mt-7 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          {modulo}
+          <div className="min-w-0 [&>*:first-child]:mt-0">{children}</div>
+        </div>
+      ) : (
+        <div className="mt-7 grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0 max-w-[760px] [&>*:first-child]:mt-0">{children}</div>
+          <PagineTestata />
+        </div>
+      )}
     </main>
   );
 }
 
 const H2 = ({ children }: { children: ReactNode }) => (
-  <h2 className="mt-10 font-serif text-2xl font-black text-neutral-950">{children}</h2>
+  <h2 className="titolo mt-8 text-[31px]">{children}</h2>
 );
 const H3 = ({ children }: { children: ReactNode }) => (
-  <h3 className="mt-6 font-serif text-lg font-bold text-neutral-900">{children}</h3>
+  <h3 className="titolo mt-6 text-[24px]">{children}</h3>
 );
 const P = ({ children }: { children: ReactNode }) => (
-  <p className="mt-4 font-body text-[17px] leading-[1.75] text-neutral-800">{children}</p>
+  <p className="mt-3 text-[17.5px] leading-[1.6]">{children}</p>
 );
 const UL = ({ items }: { items: string[] }) => (
-  <ul className="mt-4 list-disc space-y-2 pl-6 font-body text-[16px] leading-relaxed text-neutral-800">
+  <ul className="mt-3 list-[square] space-y-2 pl-6 text-[17px] leading-[1.5]">
     {items.map((it, i) => (
       <li key={i}>{it}</li>
     ))}
@@ -50,7 +66,7 @@ export function PrivacyPage() {
   });
 
   return (
-    <LegalLayout title="Privacy Policy" updated="21 luglio 2026">
+    <LegalLayout legale title="Privacy Policy" updated="21 luglio 2026">
       <P>
         La presente informativa descrive le modalità di trattamento dei dati personali degli utenti che consultano il
         sito {SITE.name} (di seguito, il «Sito»), ai sensi dell’art. 13 del Regolamento (UE) 2016/679 («GDPR») e
@@ -153,7 +169,7 @@ export function CookiePolicyPage() {
   };
 
   return (
-    <LegalLayout title="Cookie Policy" updated="21 luglio 2026">
+    <LegalLayout legale title="Cookie Policy" updated="21 luglio 2026">
       <P>
         La presente Cookie Policy descrive l’utilizzo dei cookie e degli strumenti di tracciamento sul sito{' '}
         {SITE.name}, in conformità al GDPR, al Codice Privacy (D.Lgs. 196/2003 come novellato) e alle Linee guida del
@@ -174,20 +190,20 @@ export function CookiePolicyPage() {
         Indispensabili per il funzionamento del Sito e per la memorizzazione delle preferenze espresse sul consenso.
         Non richiedono il consenso dell’utente.
       </P>
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full border-collapse font-sans text-sm">
+      <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Cookie tecnici">
+        <table className="w-full min-w-[520px] border-collapse border-b-2 border-nero text-[16px]">
           <thead>
             <tr>
-              <th className="border border-neutral-300 bg-neutral-950 px-3 py-2 text-left text-white">Nome</th>
-              <th className="border border-neutral-300 bg-neutral-950 px-3 py-2 text-left text-white">Finalità</th>
-              <th className="border border-neutral-300 bg-neutral-950 px-3 py-2 text-left text-white">Durata</th>
+              <th scope="col" className="bg-nero px-3 py-2.5 text-left font-semibold text-white">Nome</th>
+              <th scope="col" className="bg-nero px-3 py-2.5 text-left font-semibold text-white">Finalità</th>
+              <th scope="col" className="bg-nero px-3 py-2.5 text-left font-semibold text-white">Durata</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td className="border border-neutral-300 px-3 py-2">ife-cookie-consent-v1</td>
-              <td className="border border-neutral-300 px-3 py-2">Memorizza le scelte espresse nel cookie banner</td>
-              <td className="border border-neutral-300 px-3 py-2">12 mesi</td>
+              <td className="px-3 py-2.5">ife-cookie-consent-v1</td>
+              <td className="px-3 py-2.5">Memorizza le scelte espresse nel cookie banner</td>
+              <td className="px-3 py-2.5">12 mesi</td>
             </tr>
           </tbody>
         </table>
@@ -216,7 +232,7 @@ export function CookiePolicyPage() {
       <p className="mt-6">
         <button
           onClick={reopenBanner}
-          className="bg-red-700 px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-wider text-white hover:bg-red-600"
+          className="pulsante"
         >
           Modifica le preferenze cookie
         </button>
@@ -302,8 +318,7 @@ export function ContattiPage() {
   });
 
   return (
-    <LegalLayout title="Contatti e pubblicità" updated="21 luglio 2026">
-          <ContactForm />
+    <LegalLayout title="Contatti e pubblicità" updated="21 luglio 2026" modulo={<ContactForm />}>
       <P>
         Per entrare in contatto con {SITE.name} puoi usare i recapiti qui sotto, scegliendo il canale più adatto alla
         tua richiesta.
