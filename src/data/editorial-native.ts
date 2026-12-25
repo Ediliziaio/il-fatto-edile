@@ -1529,6 +1529,18 @@ export const editorialNative: Article[] = [
       },
       {
         "type": "h2",
+        "text": "Una prova BIM con due pareti e un totale che inganna"
+      },
+      {
+        "type": "p",
+        "text": "Nel primo modello assegna 24 m² di intonaco alla parete A e 16 m² alla parete B. Nella revisione sposta un’apertura di 2 m² da B ad A. A parità di regola di misurazione, sottraendo per intero il vano e ignorando le spallette, devi leggere 22 m² su A e 18 m² su B. Il totale rimane 40 m² anche se il software ha ignorato la revisione."
+      },
+      {
+        "type": "p",
+        "text": "Assegna ora due prezzi di prova diversi, 25 €/m² su A e 35 €/m² su B. Il primo computo vale 1.160 euro e il secondo 1.180 euro. Se il valore resta invariato, confronta gli identificativi delle pareti, le quantità nette e i prezzi associati prima di accettare il computo. Esporta entrambe le versioni per rendere il controllo ripetibile in ufficio."
+      },
+      {
+        "type": "h2",
         "text": "Metti in conto il lavoro necessario"
       },
       {
